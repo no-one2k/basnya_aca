@@ -1,11 +1,14 @@
 #!/usr/bin/env python3
 """Шаг 2: цитаты с 20 страниц ru.wikiquote и мемы Lurkmore -> quick/quotes.jsonl."""
-import collections, html, json, re, time, urllib.parse, urllib.request
+import collections, html, json, re, sys, time, urllib.parse, urllib.request
 from pathlib import Path
 
 UA = "basnya-aca/0.1 (none.from.nowhere@gmail.com)"
 WQ, LM = "https://ru.wikiquote.org/w/api.php", "https://lurkmore.media/api.php"
 OUT = Path(__file__).with_name("quotes.jsonl")
+MIN_LEN = 15  # минимальная длина цитаты; мемы (kind="meme") идут без порога
+if "--min-len" in sys.argv:
+    MIN_LEN = int(sys.argv[sys.argv.index("--min-len") + 1])
 PAGES = """Брат (фильм); Брат 2; Мастер и Маргарита; Двенадцать стульев; Золотой телёнок;
 Иван Васильевич меняет профессию; Бриллиантовая рука;
 Кавказская пленница, или Новые приключения Шурика; Джентльмены удачи;
@@ -104,7 +107,7 @@ rows = []
 for page in (p.strip() for p in PAGES.replace("\n", " ").split(";")):
     p = api(WQ, action="parse", page=page, prop="wikitext", redirects=1)["parse"]
     recs = [rec(t, p["title"], s, "", "https://ru.wikiquote.org/wiki/", "wikiquote", "quote", None)
-            for s, t, _ in quotes(p["wikitext"], stars=True) if len(t) >= 15]
+            for s, t, _ in quotes(p["wikitext"], stars=True) if len(t) >= MIN_LEN]
     print(f"{p['title']} → {len(recs)}", flush=True)
     rows += recs
 
@@ -119,9 +122,9 @@ for link in (x["title"] for x in links if x["ns"] == 0 and x.get("exists")):
     seen.add(title)
     bl = len(api(LM, action="query", list="backlinks", bltitle=title, blnamespace=0, bllimit=500)["query"]["backlinks"])
     lm = lambda t, a, k: rec(t, f"Lurkmore: {title}", "", a, "https://lurkmore.media/", "lurkmore", k, bl)
-    recs = [lm(title, "", "meme")] + [lm(t, a, "meme_quote") for _, t, a in quotes(w, stars=False) if len(t) >= 15]
+    recs = [lm(title, "", "meme")] + [lm(t, a, "meme_quote") for _, t, a in quotes(w, stars=False) if len(t) >= MIN_LEN]
     print(f"{title} → {len(recs)} (backlinks {bl})", flush=True)
     rows += recs
 
 OUT.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows), encoding="utf-8")
-print("итого:", dict(collections.Counter(r["source"] for r in rows)), "мемов:", sum(r["kind"] == "meme" for r in rows))
+print("итого:", dict(collections.Counter(r["source"] for r in rows)), "мемов:", sum(r["kind"] == "meme" for r in rows), "MIN_LEN:", MIN_LEN)

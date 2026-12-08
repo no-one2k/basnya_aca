@@ -1,0 +1,53 @@
+{
+ "se": "se21",
+ "input": "situations_v1b_L2_shuf",
+ "stages": {
+  "L3": {
+   "dir": "/tmp/claude-1000/-home-noone-work-vibe/b3104e6a-efa0-4a16-82ad-e39923d09040/scratchpad/sandboxes/se21",
+   "agent": "general-purpose",
+   "sha12": {
+    "prompt.md": "cb042dc13db9",
+    "prev.jsonl": "d03ac29cfffa"
+   },
+   "log": "agent-ad26e114b58209dc3",
+   "log_description": "se21 L3 situations in sandbox",
+   "agent_type": "general-purpose",
+   "model": "claude-opus-5-5",
+   "claude_code": "2.1.311 (поле version в логе)",
+   "time": "2026-10-28T17:30:03Z … 17:31:40Z",
+   "sha12_after": {
+    "prompt.md": "cb042dc13db9",
+    "prev.jsonl": "d03ac29cfffa",
+    "catalog.jsonl": "1946318fa59b",
+    "merge.jsonl": "728cd0aa828b",
+    "build.py": "a1d56dc37d9b",
+    "check.py": "da9512eefd54"
+   },
+   "output": {
+    "catalog.jsonl": "situations_v1b_L3.jsonl (байт в байт)",
+    "merge.jsonl": "situations_v1b_L3_merge.jsonl (байт в байт)",
+    "build.py, check.py": "не переносятся"
+   },
+   "audit": {
+    "command": "python3 -I se.py audit <лог> <dir>",
+    "result": [
+     "модель: claude-opus-5-5; вызовов: 5; нарушений: 0"
+    ]
+   }
+  }
+ },
+ "note_input": "вход = каталог L2b с count, перемешан: prev.jsonl ← situations_v1b_L2_count_shuf.jsonl (seed 1)",
+ "derived": {
+  "top_v2_situations_v1b_L3.jsonl": "compose top_v2_situations_v1b_L2.jsonl situations_v1b_L3_merge.jsonl (разбиение: ок); sha12 85bff971e872"
+ },
+ "stats": "записей: 269; ситуаций: 45; медиана: 8; максимум: 20; одиночных: 0; гистограмма 2:1, 3:4, 4–5:7, 6–10:17, 11–20:16; размеры групп L2→L3: 1×14, 2×21, 3×9, 4×1",
+ "deviations": [
+  "python3 без -I; build.py и check.py оставлены в песочнице",
+  "в отчёте агента 13 ситуаций без изменений, по файлу 14"
+ ],
+ "check_by_executor": {
+  "partition": "compose: разбиение; id L3_s001…L3_s045 подряд; name ≤ 8 слов; запрещённых слов 0; n = 1…269",
+  "judgment": "все 45 групп прочитаны. Названия в основном остаются коллизиями («Говорят правильно, а поступают иначе», «Ценят не по заслугам», «Работа для отчёта вместо дела», «Отпираются и перекладывают вину»); темами остались «Застолье: угощение, выпивка и похмелье», «Что делает человека счастливым», «Влюблённость, ухаживание и разлука». Спорные склейки: L3_s042 «Чему верить» ← «Честность против выгоды»; L3_s018 «Поучают, как надо жить» ← «Рассуждения о смысле жизни», «Беречь нервы и не принимать всерьёз»; L3_s001 «Ловкач обманывает…» ← «Незнакомец пристаёт на улице»; L3_s028 «Застолье…» ← «Еда не радует»"
+ },
+ "result": "45 ситуаций, медиана 8, одиночных 0; аудит чистый; разбиение верное; промпт выполнен"
+}

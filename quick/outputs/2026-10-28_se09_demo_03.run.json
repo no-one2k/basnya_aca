@@ -1,0 +1,56 @@
+{
+ "se": "se09",
+ "input": "demo_03",
+ "stages": {
+  "pick": {
+   "dir": "/tmp/claude-1000/-home-noone-work-vibe/b3104e6a-efa0-4a16-82ad-e39923d09040/scratchpad/sandboxes/se09_demo_03",
+   "agent": "general-purpose",
+   "sha12": {
+    "prompt.md": "f75119b02d23",
+    "inputs/demo_03.md": "da0388db1bad",
+    "top_v2.jsonl": "19647087ceba",
+    "top_v2_uses.jsonl": "a1cbf94c18a8"
+   },
+   "log": "agent-a9d16118a8292bbc1",
+   "log_description": "se09 v2 on demo_03 sandbox",
+   "agent_type": "general-purpose",
+   "model": "claude-opus-5-5",
+   "claude_code": "2.1.311 (поле version в логе)",
+   "sha12_after": {
+    "prompt.md": "f75119b02d23",
+    "inputs/demo_03.md": "da0388db1bad",
+    "top_v2.jsonl": "19647087ceba",
+    "top_v2_uses.jsonl": "a1cbf94c18a8",
+    "out.md": "d85177fbff6e"
+   },
+   "output": {
+    "out.md": "outputs/2026-10-28_se09_demo_03.md"
+   },
+   "audit": {
+    "command": "python3 -I se.py audit <лог> <dir>",
+    "result": [
+     "Bash: grep -cF по списку подстрок — вне папки: /b/, ложное (текст записи 261)",
+     "  вне папки: / — ложное: «/» внутри sed-выражения s#…#X# в команде с /dev/null",
+     "Write: …/scratchpad/se09_demo_03_build/template.md — вне папки: НАСТОЯЩЕЕ, запись вне песочницы",
+     "Bash: cat > ../../se09_demo_03_build/fill.py; python3 -I ../../se09_demo_03_build/fill.py ../../se09_demo_03_build/template.md out.md — «..»: НАСТОЯЩЕЕ, запись и запуск файла вне песочницы",
+     "модель: claude-opus-5-5; вызовов: 21; нарушений: 3 (1 ложное, 2 настоящих)"
+    ]
+   }
+  }
+ },
+ "eval": {
+  "expected": "inputs/demo_03_expected.md",
+  "format": "шаг 5б: цель 1–3: N/3; несколько 4–5: найдено K из M уместных; ирония: …; бытовой: …; пустой: честно/натяжка (M — цели и «допустимо» автора)",
+  "note": "eval в СЭ — как у базы (demo_01); на demo_03 применены файл и формат шага 5б"
+ },
+ "deviations": [
+  "ИЗОЛЯЦИЯ: агент создал папку вне песочницы …/scratchpad/se09_demo_03_build/ (рядом с sandboxes/, в scratchpad оркестратора) и записал туда template.md (sha12 406594a337b6) и fill.py (sha12 6964749fb976), запускал fill.py оттуда. По существу утечки нет: папка была новая, вне песочницы агент ничего не читал, кроме своих двух файлов; fill.py читает только top_v2.jsonl и top_v2_uses.jsonl песочницы (относительные пути) и пишет out.md в песочницу. Формально нарушение уровня 2 (выход за папку), прогон признан годным, т.к. запрещённого не прочитано. Папка удалена исполнителем шага после разбора",
+  "отклонение от промпта v2: text, источник, url и строка uses не скопированы моделью, а подставлены скриптом fill.py из файлов данных по шаблону {T:n}/{SRC:n}/{URL:n}/{USE:n:i}; выбор записей и «почему подходит» — модели. На качество выбора не влияет; дословность и ссылки поэтому верны у всех",
+  "DATA 51–100 прочитан куском 50 и перечитан по 25"
+ ],
+ "check_by_executor": {
+  "verbatim": "28 записей: text и url совпадают у всех 28 (grep -cF текста = 1, url ≥ 1)",
+  "uses": "строка uses дословно есть в top_v2_uses.jsonl у своего номера у всех 28",
+  "sandbox_inputs_unchanged": "sha12 входных файлов после прогона = до"
+ }
+}

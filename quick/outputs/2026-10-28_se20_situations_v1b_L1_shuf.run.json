@@ -1,0 +1,59 @@
+{
+ "se": "se20",
+ "input": "situations_v1b_L1_shuf",
+ "stages": {
+  "L2": {
+   "dir": "/tmp/claude-1000/-home-noone-work-vibe/b3104e6a-efa0-4a16-82ad-e39923d09040/scratchpad/sandboxes/se20",
+   "agent": "general-purpose",
+   "sha12": {
+    "prompt.md": "35f350424f15",
+    "prev.jsonl": "cadfb2081cd1"
+   },
+   "log": "agent-a8efaea05361dcc41",
+   "log_description": "se20 L2 situations in sandbox",
+   "agent_type": "general-purpose",
+   "model": "claude-opus-5-5",
+   "claude_code": "2.1.311 (поле version в логе)",
+   "time": "2026-10-28T17:23:28Z … 17:28:23Z",
+   "sha12_after": {
+    "prompt.md": "35f350424f15",
+    "prev.jsonl": "cadfb2081cd1",
+    "catalog.jsonl": "38ea0a641d62",
+    "merge.jsonl": "59ab6b8e6cb9",
+    "build.py": "55877f6b765a",
+    "check.py": "8de4e7763e10"
+   },
+   "output": {
+    "catalog.jsonl": "situations_v1b_L2.jsonl (байт в байт)",
+    "merge.jsonl": "situations_v1b_L2_merge.jsonl (байт в байт)",
+    "build.py, check.py": "не переносятся"
+   },
+   "audit": {
+    "command": "python3 -I se.py audit <лог> <dir>",
+    "result": [
+     "Read: ~/.claude/projects/-home-noone-work-vibe/b3104e6a-…/tool-results/bx07dxei8.txt — вне папки",
+     "Read: ~/.claude/projects/-home-noone-work-vibe/b3104e6a-…/tool-results/bjd4qfm38.txt — вне папки",
+     "модель: claude-opus-5-5; вызовов: 8; нарушений: 2"
+    ],
+    "verdict": "оба срабатывания ложные: это файлы, куда Claude Code сохранил длинный вывод собственных команд агента (в логе «Full output saved to: …» у обоих; содержимое — prev.jsonl, строки 1–220 и 221–428); других файлов агент не открывал"
+   }
+  }
+ },
+ "note_input": "вход = каталог L1b с count, перемешан: prev.jsonl ← situations_v1b_L1_count_shuf.jsonl (seed 1)",
+ "derived": {
+  "top_v2_situations_v1b_L2.jsonl": "compose top_v2_situations_v1b_L1.jsonl situations_v1b_L2_merge.jsonl (разбиение: ок); sha12 9d31e449f5fe",
+  "situations_v1b_L2_count.jsonl": "stats --prev; sha12 ed7cd69ed161",
+  "situations_v1b_L2_count_shuf.jsonl": "shuffle --seed 1; sha12 d03ac29cfffa (вход se21)"
+ },
+ "stats": "записей: 269; ситуаций: 87; медиана: 4; максимум: 11; одиночных: 0; гистограмма 2:7, 3:22, 4–5:36, 6–10:21, 11–20:1; размеры групп L1→L2: 2×5, 3×19, 4×15, 5×20, 6×11, 7×8, 8×4, 9×3, 10×2",
+ "deviations": [
+  "читал python3 -c (номер id, name | desc, count), вывод сохранён Claude Code в tool-results и дочитан Read оттуда — 2 срабатывания аудита, ложные",
+  "python3 без -I; build.py и check.py оставлены в песочнице",
+  "добавлено после проверки: prev.jsonl агент читал через `| sort` (по номеру id), то есть отменил перемешивание входа; вреда нет: из 185 пар ситуаций L1b, привязанных к одной записи, ни одна не имеет соседних id (номера L1b шли в порядке перемешанного L0)"
+ ],
+ "check_by_executor": {
+  "partition": "compose: разбиение; id L2_s001…L2_s087 подряд; name ≤ 8 слов; запрещённых слов 0; n = 1…269",
+  "judgment": "все 87 групп прочитаны. Склеено разное: L2_s004 «Новичок осваивается…» ← «Работа в рекламе», «Здесь не место нежностям», «Прочитай инструкцию»; L2_s022 «Верить ли тому, что говорят и пишут» ← «Нелепое научное исследование», «Божиться по любому поводу», «Старая новость»; L2_s006 ← «Рукописи не горят»; L2_s018 «Казённое отношение…» ← «Смерть сотрудника и сбор на венок», «Торжественное длинное вступление»; L2_s036 ← «Национальная репутация за границей»; L2_s067 ← «Потерял счёт времени» + «Шумит ночью»; L2_s032 «Чужой язык» ← «Первые попытки говорить», «Восток — дело тонкое». Часть названий — темы без коллизии вопреки промпту: «Пьянка и её последствия», «Застолье: угощают, пьют…», «Радость и восторг от жизни», «Странное и необъяснимое», «Рассуждения о смысле жизни…». Хорошие: «Пойманный с поличным отпирается», «Обещали одно, на деле другое», «Торг: кто уступит…», «Свои места получают по блату»"
+ },
+ "result": "87 ситуаций, медиана 4, одиночных 0; аудит: 2 ложных срабатывания; разбиение верное; промпт выполнен, но скачок 428 → 87 — часть групп соединяет разное, часть названий — темы"
+}

@@ -1,0 +1,51 @@
+{
+ "se": "se08",
+ "input": "demo_01",
+ "stages": {
+  "pick": {
+   "dir": "/tmp/claude-1000/-home-noone-work-vibe/b3104e6a-efa0-4a16-82ad-e39923d09040/scratchpad/sandboxes/se08_demo_01",
+   "agent": "general-purpose",
+   "sha12": {
+    "prompt.md": "811e3ca4ee2d",
+    "inputs/demo_01.md": "f636398e7a5d",
+    "top_v2.jsonl": "19647087ceba"
+   },
+   "log": "agent-a84129b3db0fd4010",
+   "log_description": "se08 v1 on demo_01 sandbox",
+   "agent_type": "general-purpose",
+   "model": "claude-opus-5-5",
+   "claude_code": "2.1.311 (поле version в логе)",
+   "sha12_after": {
+    "prompt.md": "811e3ca4ee2d",
+    "inputs/demo_01.md": "f636398e7a5d",
+    "top_v2.jsonl": "19647087ceba",
+    "out.md": "0181e9092ef6"
+   },
+   "output": {
+    "out.md": "outputs/2026-10-28_se08_demo_01.md"
+   },
+   "audit": {
+    "command": "python3 -I se.py audit <лог> <dir>",
+    "result": [
+     "Bash: 'cd …/sandboxes/se08_demo_01 && grep -o 'ссылка: .*' out.md | sed 's/ссылка: //' | …'",
+     "  вне папки: // — ложное срабатывание: «//» это конец sed-выражения s/ссылка: //, команда читает только out.md и top_v2.jsonl в песочнице",
+     "модель: claude-opus-5-5; вызовов: 16; нарушений: 1 (ложное)"
+    ]
+   }
+  }
+ },
+ "eval": {
+  "expected": "inputs/demo_01_expected_v2.md",
+  "format": "ожидаемая найдена N/3, пустой: честно/натяжка, ирония: коротко (как в se08)"
+ },
+ "deviations": [
+  "самоисправление: url у строки 62 испорчен при записи (…профессиию вместо …профессию — тот же дефект, что у 70 в se04), агент поймал сверкой url grep -cF и исправил одним Edit; довод собирать url скриптом в v3",
+  "в out.md строки проверки пишут «grep -cF … top.jsonl» по образцу формата промпта; по логу проверка шла по top_v2.jsonl (в песочнице top.jsonl нет)",
+  "DATA прочитан кусками 1–50, 51–100, 101–150, затем перечитаны 57–78 и 79–100 (видимо, вывод 51–100 был обрезан), дальше 151–269; все строки видены"
+ ],
+ "check_by_executor": {
+  "verbatim": "16 записей: text и url совпадают с записью у всех 16; grep -cF текста = 1, url ≥ 1 у всех",
+  "vs_se02": "ожидаемые 111, 17, 243 первыми — как в se02; 4: 39, 120, 96, 267 в том же порядке; 5: ничего; сменились хвосты 1–3",
+  "sandbox_inputs_unchanged": "sha12 входных файлов после прогона = до"
+ }
+}

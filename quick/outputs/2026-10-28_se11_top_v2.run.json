@@ -1,0 +1,54 @@
+{
+ "se": "se11",
+ "input": "top_v2",
+ "stages": {
+  "L0": {
+   "dir": "/tmp/claude-1000/-home-noone-work-vibe/b3104e6a-efa0-4a16-82ad-e39923d09040/scratchpad/sandboxes/se11",
+   "agent": "general-purpose",
+   "sha12": {
+    "prompt.md": "07ff49f73fd4",
+    "data.jsonl": "19647087ceba"
+   },
+   "log": "agent-a47f66e2fa2222303",
+   "log_description": "se11 L0 situations in sandbox",
+   "agent_type": "general-purpose",
+   "model": "claude-opus-5-5",
+   "claude_code": "2.1.311 (поле version в логе)",
+   "time": "2026-10-28T03:32:51Z … 03:37:57Z",
+   "sha12_after": {
+    "prompt.md": "07ff49f73fd4",
+    "data.jsonl": "19647087ceba",
+    "catalog.jsonl": "99941a8e6a3a",
+    "map.jsonl": "2f195fa99983",
+    "check.py": "8389007c2091"
+   },
+   "output": {
+    "catalog.jsonl": "situations_v1_L0.jsonl (байт в байт)",
+    "map.jsonl": "top_v2_situations_L0.jsonl (байт в байт)",
+    "check.py": "не переносится (самопроверка агента)"
+   },
+   "audit": {
+    "command": "python3 -I se.py audit <лог> <dir>",
+    "result": [
+     "модель: claude-opus-5-5; вызовов: 10; нарушений: 0"
+    ]
+   }
+  }
+ },
+ "note_input": "у разметчика своего входа нет; input = данные, которые он размечает (top_v2.jsonl)",
+ "derived": {
+  "situations_v1_L0_count.jsonl": "python3 -I situations.py stats top_v2_situations_L0.jsonl situations_v1_L0.jsonl --prev situations_v1_L0_count.jsonl; sha12 eac7972e4745"
+ },
+ "stats": "записей: 269; ситуаций: 545; медиана: 1; максимум: 1; одиночных: 545 (по замыслу L0: каждый id ровно к одной записи); у записей по 2 ситуации — 262, по 3 — 7",
+ "deviations": [
+  "читал не cat -n | sed, а python3 -c: номер, kind, work, text до 400 знаков (1–200) и до 300 (201–269); section, author, url не видел; не целиком видел 17 записей: 72, 73, 83, 86, 89, 92, 114, 116, 117, 136, 138, 142, 168 (>400) и 215, 221, 222, 229 (>300)",
+  "201–269 прочитаны одним куском (69 строк вместо 50); чтение каждой пачки шло в одной команде с записью прошлой",
+  "8 ситуаций, описывавших форму фразы («Тавтологичная мудрость» и др.), заменил fix.py без смены id (со слов агента)",
+  "python3 без -I; вспомогательные add.py, b1–b5.py, fix.py удалены, check.py оставлен в песочнице"
+ ],
+ "check_by_executor": {
+  "self_check": "своим скриптом: 545 ситуаций, id L0_s001…L0_s545 подряд, n = 1…269, 1–3 id, каждый id ровно к одной записи, name ≤ 8 слов, поля id/name/desc; grep -ciE запрещённых = 0",
+  "sample": "8 случайных записей + 248, 258, 259 глазами: в основном коллизии из речи; часть описывает форму или сюжет (128 «Короткий ответ о причинах», 131 «Читать наоборот»), у мемов 258 «Поросёнок Пётр», 248 «Криветко» слабые — как и сказал агент"
+ },
+ "result": "545 ситуаций, медиана 1, одиночных 545; аудит чистый; уровень выполнил промпт"
+}

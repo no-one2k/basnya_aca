@@ -1,0 +1,56 @@
+{
+ "se": "se12",
+ "input": "situations_v1_L0",
+ "stages": {
+  "L1": {
+   "dir": "/tmp/claude-1000/-home-noone-work-vibe/b3104e6a-efa0-4a16-82ad-e39923d09040/scratchpad/sandboxes/se12",
+   "agent": "general-purpose",
+   "sha12": {
+    "prompt.md": "c842a16061b1",
+    "prev.jsonl": "eac7972e4745"
+   },
+   "log": "agent-ac21ea58487b7918c",
+   "log_description": "se12 L1 situations in sandbox",
+   "agent_type": "general-purpose",
+   "model": "claude-opus-5-5",
+   "claude_code": "2.1.311 (поле version в логе)",
+   "time": "2026-10-28T16:55:40Z … 17:00:04Z",
+   "sha12_after": {
+    "prompt.md": "c842a16061b1",
+    "prev.jsonl": "eac7972e4745",
+    "catalog.jsonl": "eafd711b4a29",
+    "merge.jsonl": "bebdbd7f3a9f",
+    "build.py": "3eb7b5c95250",
+    "check.py": "9c6c94b658e7"
+   },
+   "output": {
+    "catalog.jsonl": "situations_v1_L1.jsonl (байт в байт)",
+    "merge.jsonl": "situations_v1_L1_merge.jsonl (байт в байт)",
+    "build.py, check.py": "не переносятся (сборка и самопроверка агента)"
+   },
+   "audit": {
+    "command": "python3 -I se.py audit <лог> <dir>",
+    "result": [
+     "модель: claude-opus-5-5; вызовов: 9; нарушений: 0"
+    ]
+   }
+  }
+ },
+ "note_input": "вход = каталог прошлого уровня; в песочнице prev.jsonl ← situations_v1_L0_count.jsonl",
+ "derived": {
+  "top_v2_situations_L1.jsonl": "python3 -I situations.py compose top_v2_situations_L0.jsonl situations_v1_L1_merge.jsonl (разбиение: ок); sha12 172d112681bc",
+  "situations_v1_L1_count.jsonl": "python3 -I situations.py stats top_v2_situations_L1.jsonl situations_v1_L1.jsonl --prev situations_v1_L1_count.jsonl; sha12 effd9ba6331e"
+ },
+ "stats": "записей: 269; ситуаций: 329; медиана: 1; максимум: 4; одиночных: 295; гистограмма 1:295, 2:31, 3:2, 4–5:1",
+ "deviations": [
+  "prev.jsonl 201–545 читал с cut -c1-260: по замеру ни одна строка не длиннее 260 байт, обрезки не было",
+  "python3 без -I; build.py и check.py оставлены в песочнице"
+ ],
+ "check_by_executor": {
+  "partition": "compose: разбиение; id L1_s001…L1_s329 подряд, совпадают в каталоге и merge; name ≤ 8 слов; запрещённых слов 0; n = 1…269",
+  "groups": "размеры групп: 1×148, 2×158, 3×14, 4×7, 5×1, 6×1 (181 склейка, 545 → 329)",
+  "same_record": "147 из 181 склеек объединяют только ситуации одной и той же записи (в L0 они соседние строки prev.jsonl), межзаписных склеек 34; у 176 из 269 записей все ситуации L0 слились в одну ситуацию L1",
+  "judgment": "межзаписные склейки в основном близкие (L1_s011 «Без языка за границей», L1_s001, L1_s066); склейки внутри записи часто соединяют разные коллизии вопреки промпту: L1_s018 «Сила в деньгах или в правде» + «Обманщик не становится сильнее», L1_s115 «Действовать по горячим следам» + «Спешка без подготовки», L1_s297 «Зашкаливающее значение» + «Чрезмерная сила противника», L1_s025 «Опасность разговоров с незнакомцами» + «Случайная встреча, изменившая всё»; L1_s046 «Пойманный отпирается» (6 ситуаций, 4 записи) уже обобщение уровня L2"
+ },
+ "result": "329 ситуаций, медиана 1, одиночных 295; аудит чистый; разбиение верное; промпт выполнен частично: склейка в основном шла между соседними ситуациями одной записи"
+}

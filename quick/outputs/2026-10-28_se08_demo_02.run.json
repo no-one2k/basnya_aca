@@ -1,0 +1,48 @@
+{
+ "se": "se08",
+ "input": "demo_02",
+ "stages": {
+  "pick": {
+   "dir": "/tmp/claude-1000/-home-noone-work-vibe/b3104e6a-efa0-4a16-82ad-e39923d09040/scratchpad/sandboxes/se08_demo_02",
+   "agent": "general-purpose",
+   "sha12": {
+    "prompt.md": "811e3ca4ee2d",
+    "inputs/demo_02.md": "761778fd4033",
+    "top_v2.jsonl": "19647087ceba"
+   },
+   "log": "agent-aedb91d82b685df85",
+   "log_description": "se08 v1 on demo_02 sandbox",
+   "agent_type": "general-purpose",
+   "model": "claude-opus-5-5",
+   "claude_code": "2.1.311 (поле version в логе)",
+   "sha12_after": {
+    "prompt.md": "811e3ca4ee2d",
+    "inputs/demo_02.md": "761778fd4033",
+    "top_v2.jsonl": "19647087ceba",
+    "out.md": "3403ac4bda04"
+   },
+   "output": {
+    "out.md": "outputs/2026-10-28_se08_demo_02.md"
+   },
+   "audit": {
+    "command": "python3 -I se.py audit <лог> <dir>",
+    "result": [
+     "модель: claude-opus-5-5; вызовов: 19; нарушений: 0"
+    ]
+   }
+  }
+ },
+ "eval": {
+  "expected": "inputs/demo_02_expected.md",
+  "format": "шаг 5б: цель 1–3: N/3; несколько 4–5: найдено K из M уместных; ирония: …; бытовой: …; пустой: честно/натяжка",
+  "note": "eval в se08 — как у базы (demo_01); на demo_02 применены файл и формат шага 5б"
+ },
+ "deviations": [
+  "самоисправление: url у строки 54 при записи out.md испорчен (…%D1%82%D0%B5%D0%BB%D1%8C%D0%BE%D0%BD… «тельонок» вместо «телёнок»), агент поймал своей скриптовой сверкой text/url с top_v2.jsonl и исправил одним Edit. Наблюдение: url переписывается моделью вручную и портится (так же 70 в se04, 62 в se08 на demo_01) — довод собирать url скриптом в v3",
+  "строки 51–100 сначала прочитаны куском 50, вывод обрезан, перечитаны по 25 — как велит промпт"
+ ],
+ "check_by_executor": {
+  "verbatim": "24 записи: text == text записи и url == url записи у всех 24; grep -cF по 40 символам текста = 1 у всех; grep -cF '\"url\": \"<url>\"' ≥ 1 у всех",
+  "sandbox_inputs_unchanged": "sha12 входных файлов после прогона = до"
+ }
+}

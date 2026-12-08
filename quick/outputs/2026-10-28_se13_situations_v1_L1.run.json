@@ -1,0 +1,15 @@
+{
+ "se": "se13",
+ "input": "situations_v1_L1",
+ "stages": {
+  "L2": {
+   "dir": "/tmp/claude-1000/-home-noone-work-vibe/b3104e6a-efa0-4a16-82ad-e39923d09040/scratchpad/sandboxes/se13",
+   "agent": "general-purpose",
+   "sha12": {
+    "prompt.md": "35f350424f15",
+    "prev.jsonl": "effd9ba6331e"
+   }
+  }
+ },
+ "result": "не запускался: песочница подготовлена и удалена; заменён se20 из-за перезапуска L1 (se19, вход перемешан)"
+}

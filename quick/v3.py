@@ -1,0 +1,130 @@
+"""v3 pipeline scripts between model stages (step 5g). Stdlib only. Output files are never overwritten.
+
+python3 -I v3.py candidates <a.jsonl> <map.jsonl> <top.jsonl> <out.jsonl>
+python3 -I v3.py chosen <c.jsonl> <candidates.jsonl> <top.jsonl> <out.jsonl>
+python3 -I v3.py render <input.md> <a.jsonl> <c.jsonl> <d.jsonl> <top.jsonl> <situations.jsonl> <out.md>
+"""
+import json, os, re, sys
+from collections import defaultdict
+
+
+def rows(p):
+    return [json.loads(x) for x in open(p, encoding="utf-8") if x.strip()]
+
+
+def top(p):  # record number n = line number from 1 -> (raw line, parsed record)
+    return {i: (x.rstrip("\n"), json.loads(x)) for i, x in enumerate(open(p, encoding="utf-8"), 1)}
+
+
+def write(p, lines):
+    if os.path.exists(p):
+        sys.exit(f"ошибка: {p} уже есть, не перезаписываю")
+    with open(p, "x", encoding="utf-8") as f:
+        f.writelines(x + "\n" for x in lines)
+
+
+def candidates(a, map_, top_p, out):
+    recs, by_s, res = top(top_p), defaultdict(list), []
+    for r in rows(map_):
+        for s in r["s"]:
+            by_s[s].append(r["n"])
+    for f in rows(a):
+        ns = sorted({n for s in f["s"] for n in by_s.get(s, [])})
+        miss = [s for s in f["s"] if s not in by_s]
+        res += [f'{{"frag": {f["frag"]}, "n": {n}, "rec": {recs[n][0]}}}' for n in ns]  # rec byte for byte
+        print(f"фрагмент {f['frag']}: ситуаций {len(f['s'])}, кандидатов {len(ns)}"
+              + (f"; нет в привязке: {', '.join(miss)}" if miss else ""))
+    write(out, res)
+
+
+def picks(c, recs, cand=None):  # c.jsonl rows {"frag", "picks": [{"n", "piece", "why"}]}, checked
+    res, err, frags = [], [], set()
+    for f in rows(c):
+        e = lambda m, p=None: err.append(f"фрагмент {f['frag']}" + (f", запись {p['n']!r}" if p else "") + f": {m}")
+        if f["frag"] in frags:
+            e("второй раз в c.jsonl")
+        frags.add(f["frag"])
+        if len(f["picks"]) > 3:
+            e(f"записей {len(f['picks'])} > 3")
+        if len({p["n"] for p in f["picks"]}) < len(f["picks"]):
+            e("номер записи повторяется")
+        for p in f["picks"]:
+            pc = p.get("piece") if isinstance(p.get("piece"), str) else ""
+            if cand is not None and (f["frag"], p["n"]) not in cand:
+                e("не из кандидатов этого фрагмента", p)
+            elif p["n"] not in recs:
+                e("нет в top", p)
+            elif not (3 <= len(pc.strip()) and len(pc) <= 250):
+                e(f"piece короче 3 или длиннее 250 символов: {len(pc)}", p)
+            elif pc not in recs[p["n"]][1]["text"]:
+                e(f"piece не дословно из text: {pc[:60]!r}", p)
+            res.append({"frag": f["frag"], **p})
+    if err:
+        sys.exit("ошибка:\n" + "\n".join(err))
+    return res
+
+
+def chosen(c, cand_p, top_p, out):
+    recs = top(top_p)
+    ch = picks(c, recs, {(x["frag"], x["n"]) for x in rows(cand_p)})
+    write(out, [json.dumps({k: p[k] for k in ("frag", "n", "piece", "why")}, ensure_ascii=False)[:-1]
+                + f', "rec": {recs[p["n"]][0]}}}' for p in ch])
+    print(f"выбрано записей: {len(ch)}, все из кандидатов, piece дословно у всех")
+
+
+def words(s):
+    return re.findall(r"\w+", s.lower().replace("ё", "е"))
+
+
+def label(piece, text):
+    """дословно = 3 consecutive words of piece in text, one of them 4+ letters (a shorter piece: all its words);
+    lines starting with "обыграно:" are dropped first, they only mark "обыграно"."""
+    body = [x for x in text.splitlines() if not x.strip().lower().startswith("обыграно:")]
+    p, t, k = words(piece), " " + " ".join(words(" ".join(body))) + " ", min(3, len(words(piece)))
+    if any(f" {' '.join(w)} " in t and (k < 3 or max(map(len, w)) >= 4)
+           for w in (p[i:i + k] for i in range(len(p) - k + 1)) if k):
+        return "дословно"
+    return "обыграно" if len(body) < len(text.splitlines()) else "НЕТ ОТСЫЛКИ"
+
+
+def render(inp, a, c, d, top_p, sit, out):
+    recs, names = top(top_p), {x["id"]: x["name"] for x in rows(sit)}
+    parts = re.split(r"^## (\d+)\s*$", open(inp, encoding="utf-8").read(), flags=re.M)
+    frags = {int(parts[i]): parts[i + 1].strip() for i in range(1, len(parts), 2)}
+    a_by = {x["frag"]: x for x in rows(a)}
+    dr = rows(d)
+    ch, rw = defaultdict(list), {(x["frag"], x["n"]): x["text"] for x in dr}
+    if len(rw) < len(dr):
+        sys.exit("ошибка: в d.jsonl пара (frag, n) повторяется")
+    for p in picks(c, recs):
+        ch[p["frag"]].append(p)
+    extra = [k for k in rw if k not in {(p["frag"], p["n"]) for v in ch.values() for p in v}]
+    if extra:
+        sys.exit(f"ошибка: строки D без пары в выборе C (frag, n): {extra}")
+    md, labels = [], defaultdict(int)
+    for n, txt in frags.items():
+        md += [f"## {n}", "", *(f"> {x}" for x in txt.splitlines()), ""]
+        sa = a_by.get(n, {"s": [], "why": {}})
+        md += [f"Ситуации: " + ("; ".join(f"{names.get(s, s + ' (НЕТ В КАТАЛОГЕ)')} — {sa['why'].get(s, '')}"
+                                         for s in sa["s"]) or "нет"), ""]
+        md += [] if ch[n] else ["ничего не подходит", ""]
+        for i, p in enumerate(ch[n], 1):
+            r, t = recs[p["n"]][1], rw.get((n, p["n"]), "")
+            lb = label(p["piece"], t) if t else "НЕТ ТЕКСТА D"
+            labels[lb] += 1
+            q = p["piece"] if p["piece"][0] + p["piece"][-1] in ("«»", '""', "„“") else f"«{p['piece']}»"
+            md += [f"{i}. запись {p['n']} — {q}",
+                   f"   - источник: {', '.join(x for x in (r['work'], r['section'], r['author']) if x)}",
+                   f"   - ссылка: {r['url']}", f"   - почему: {p['why']}",
+                   f"   - переписано ({lb}): " + (t or "—").replace("\n", "\n     "), ""]
+    write(out, md)
+    print(f"фрагментов: {len(frags)}; записей: {sum(labels.values())}; "
+          + ", ".join(f"{k}: {v}" for k, v in labels.items()))
+
+
+if __name__ == "__main__":
+    a = sys.argv[1:]
+    cmds = {"candidates": (candidates, 4), "chosen": (chosen, 4), "render": (render, 7)}
+    if a[:1] and a[0] in cmds and len(a) == cmds[a[0]][1] + 1:
+        sys.exit(cmds[a[0]][0](*a[1:]))
+    sys.exit(__doc__)

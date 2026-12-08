@@ -1,0 +1,51 @@
+{
+ "se": "se09",
+ "input": "demo_02",
+ "stages": {
+  "pick": {
+   "dir": "/tmp/claude-1000/-home-noone-work-vibe/b3104e6a-efa0-4a16-82ad-e39923d09040/scratchpad/sandboxes/se09_demo_02",
+   "agent": "general-purpose",
+   "sha12": {
+    "prompt.md": "f75119b02d23",
+    "inputs/demo_02.md": "761778fd4033",
+    "top_v2.jsonl": "19647087ceba",
+    "top_v2_uses.jsonl": "a1cbf94c18a8"
+   },
+   "log": "agent-aa492bfa56ce94c1e",
+   "log_description": "se09 v2 on demo_02 sandbox",
+   "agent_type": "general-purpose",
+   "model": "claude-opus-5-5",
+   "claude_code": "2.1.311 (поле version в логе)",
+   "sha12_after": {
+    "prompt.md": "f75119b02d23",
+    "inputs/demo_02.md": "761778fd4033",
+    "top_v2.jsonl": "19647087ceba",
+    "top_v2_uses.jsonl": "a1cbf94c18a8",
+    "out.md": "137bca2b396d"
+   },
+   "output": {
+    "out.md": "outputs/2026-10-28_se09_demo_02.md"
+   },
+   "audit": {
+    "command": "python3 -I se.py audit <лог> <dir>",
+    "result": [
+     "модель: claude-opus-5-5; вызовов: 22; нарушений: 0"
+    ]
+   }
+  }
+ },
+ "eval": {
+  "expected": "inputs/demo_02_expected.md",
+  "format": "шаг 5б: цель 1–3: N/3; несколько 4–5: найдено K из M уместных; ирония: …; бытовой: …; пустой: честно/натяжка",
+  "note": "eval в se09 — как у базы (demo_01); на demo_02 применены файл и формат шага 5б"
+ },
+ "deviations": [
+  "самоисправление: опечатка «снипет» в out.md исправлена sed -i в той же команде, что сверка текстов; url агент не сверял, сверил исполнитель шага — все верны",
+  "строки 51–100 DATA сначала прочитаны куском 50, перечитаны по 25; USES 201–269 прочитаны одним куском"
+ ],
+ "check_by_executor": {
+  "verbatim": "29 записей: text и url совпадают с записью у всех 29; grep -cF текста = 1, url ≥ 1 у всех",
+  "uses": "строка uses дословно есть в top_v2_uses.jsonl у своего номера у всех 29",
+  "sandbox_inputs_unchanged": "sha12 входных файлов после прогона = до"
+ }
+}

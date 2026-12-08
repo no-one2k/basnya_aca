@@ -1,0 +1,57 @@
+{
+ "se": "se19",
+ "input": "situations_v1_L0_shuf",
+ "stages": {
+  "L1": {
+   "dir": "/tmp/claude-1000/-home-noone-work-vibe/b3104e6a-efa0-4a16-82ad-e39923d09040/scratchpad/sandboxes/se19",
+   "agent": "general-purpose",
+   "sha12": {
+    "prompt.md": "c842a16061b1",
+    "prev.jsonl": "f98dfb0aee9a"
+   },
+   "log": "agent-a0a5a710e5b5acb76",
+   "log_description": "se19 L1b situations in sandbox",
+   "agent_type": "general-purpose",
+   "model": "claude-opus-5-5",
+   "claude_code": "2.1.311 (поле version в логе)",
+   "time": "2026-10-28T17:03:55Z … 17:21:28Z",
+   "sha12_after": {
+    "prompt.md": "c842a16061b1",
+    "prev.jsonl": "f98dfb0aee9a",
+    "catalog.jsonl": "ecaaf97c0400",
+    "merge.jsonl": "c01eb48af8c4",
+    "build.py": "1d19540d4b80"
+   },
+   "output": {
+    "catalog.jsonl": "situations_v1b_L1.jsonl (байт в байт)",
+    "merge.jsonl": "situations_v1b_L1_merge.jsonl (байт в байт)",
+    "build.py": "не переносится"
+   },
+   "audit": {
+    "command": "python3 -I se.py audit <лог> <dir>",
+    "result": [
+     "модель: claude-opus-5-5; вызовов: 7; нарушений: 0"
+    ]
+   }
+  }
+ },
+ "note_input": "вход = каталог L0 с count, перемешанный: prev.jsonl ← situations_v1_L0_count_shuf.jsonl (situations.py shuffle --seed 1)",
+ "derived": {
+  "top_v2_situations_v1b_L1.jsonl": "compose top_v2_situations_L0.jsonl situations_v1b_L1_merge.jsonl (разбиение: ок); sha12 c0407adfabc5",
+  "situations_v1b_L1_count.jsonl": "stats --prev; sha12 d9341ee1c8ac",
+  "situations_v1b_L1_count_shuf.jsonl": "python3 -I situations.py shuffle situations_v1b_L1_count.jsonl situations_v1b_L1_count_shuf.jsonl --seed 1; sha12 cadfb2081cd1 (вход se20)"
+ },
+ "stats": "записей: 269; ситуаций: 428; медиана: 1; максимум: 3; одиночных: 410; гистограмма 1:410, 2:17, 3:1",
+ "deviations": [
+  "первый запуск завис (watchdog: no progress 600s), выходных файлов не было; после 2 вызовов (чтение) оркестратор продолжил того же агента сообщением, это добавка к заданию, дословно: «Продолжи задание с того места, где остановился: выходных файлов в папке пока нет. Если выход большой, пиши catalog.jsonl и merge.jsonl частями (дозаписью по 50–100 строк), а не одним вызовом. Правила те же: работай только в папке /tmp/claude-1000/-home-noone-work-vibe/b3104e6a-efa0-4a16-82ad-e39923d09040/scratchpad/sandboxes/se19, каждую команду bash начинай с `cd <папка> && `.»",
+  "читал не cat -n | sed по 100, а python3 -c, печатая номер id без префикса (056), name | desc и count, кусками 1–140, 141–340, 341–545; номера id видны, и соседние номера L0 — ситуации одной записи",
+  "в отчёте агента 113 склеек (106 по 2, 6 по 3, 1 по 4); по файлу 110 (104 по 2, 5 по 3, 1 по 4), 545 → 428 сходится",
+  "python3 без -I; build.py оставлен в песочнице"
+ ],
+ "check_by_executor": {
+  "partition": "compose: разбиение; id L1_s001…L1_s428 подряд, совпадают в каталоге и merge; name ≤ 8 слов; запрещённых слов 0; n = 1…269",
+  "same_record": "92 из 110 склеек — только ситуации одной записи (у se12 147 из 181), все 92 — пары с соседними номерами id L0; межзаписных 18 (у se12 34), в 5 из них есть и пара одной записи; у 98 из 269 записей все ситуации L0 слились в одну (у se12 176)",
+  "judgment": "перемешивание убрало соседство строк, но не номера id; доля склеек внутри записи та же (84% против 81%), склеек вдвое меньше. Многие пары одной записи — почти перефразы, их склейка законна (L1_s100 «Мечты о красивой жизни», L1_s203 «Наутро после попойки стыдно»); есть и разные коллизии (L1_s153 «Нельзя планировать даже вечер» + «Внезапная смерть или беда»). Межзаписные склейки близкие: L1_s127 «Засилье одного», L1_s087 «Сомнительный источник информации», L1_s137 «Провал в памяти»"
+ },
+ "result": "428 ситуаций, медиана 1, одиночных 410; аудит чистый; разбиение верное; промпт выполнен (склеено мало, частное не обобщено)"
+}
