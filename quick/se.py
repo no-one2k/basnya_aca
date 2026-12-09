@@ -148,6 +148,19 @@ def inside(p, root):
     return p in SAFE or Path(p).resolve().is_relative_to(root)
 
 
+def phantom(p):
+    """A path-like token copied from a corpus text ("/b/" of meme 261), whose top dir does not exist.
+    Only exact tokens from top_v2.jsonl: globs, braces, quotes and $VAR expand after the check."""
+    global CORPUS
+    if CORPUS is None:
+        CORPUS = {t for x in open(QUICK / "top_v2.jsonl", encoding="utf-8") for t in ABS.findall(json.loads(x)["text"])}
+    top = p.lstrip("/").split("/")[0]
+    return p in CORPUS and bool(top) and not os.path.lexists("/" + top)
+
+
+CORPUS = None
+
+
 def violations(inp, cwd, root, tool, allow=None):
     """(reason, token) for each way one tool call reaches outside root. Shared with guard.py."""
     root = Path(root).resolve()
@@ -155,7 +168,7 @@ def violations(inp, cwd, root, tool, allow=None):
     v = []
     if "/home/noone/work" in text and not root.is_relative_to("/home/noone/work"):
         v.append(("путь проекта", "/home/noone/work"))
-    v += [("вне папки", p) for p in ABS.findall(text) if not inside(p, root)]
+    v += [("вне папки", p) for p in ABS.findall(text) if not inside(p, root) and not phantom(p)]
     v += [("вне папки", "/")] if BARE.search(QUOTED.sub("''", text)) else []
     v += [("«..»", "..")] if DOTS.search(text) else []
     v += [("«~»", "~")] if TILDE.search(text) else []

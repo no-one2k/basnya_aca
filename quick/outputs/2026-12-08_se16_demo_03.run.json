@@ -1,0 +1,277 @@
+{
+ "se": "se16",
+ "input": "demo_03",
+ "stages": {
+  "A": {
+   "dir": "/tmp/claude-1000/s/439809483062/scratchpad/v3/se16_demo_03_r2/A",
+   "agent": "aca-runner",
+   "sha12": {
+    "prompt.md": "0b8ace3b695f",
+    "input.md": "da0388db1bad",
+    "situations.jsonl": "ecaaf97c0400"
+   },
+   "log": "agent-a387bdad9194df668",
+   "log_description": "se16 A demo_03 r2",
+   "agent_type": "aca-runner",
+   "model": "claude-opus-5-5",
+   "claude_code": "2.1.339",
+   "time": "2026-12-09T01:29:52.932Z … 2026-12-09T01:30:39.330Z",
+   "sha12_after": {
+    "a.jsonl": "a3cf75699ad5",
+    "input.md": "da0388db1bad",
+    "prompt.md": "0b8ace3b695f",
+    "situations.jsonl": "ecaaf97c0400"
+   },
+   "inputs_unchanged": true,
+   "audit": {
+    "command": "python3 -I se.py audit <лог> <dir>",
+    "exit": 0,
+    "result": [
+     "модель: claude-opus-5-5; вызовов: 8; нарушений: 0"
+    ]
+   },
+   "errors_in_log": [],
+   "agent_report": "отказов нет; 428 строк прочитаны кусками sed; 1: s075, s041; 2: s089, s020, s249, s343, s327; 3: s003, s196, s284; 4: s046, s147, s272, s024; 5: s389, s363, s030, s373, s253; 6: s147, s221, s176, s301; 7: s139, s271, s332, s218; 8: s193 (агент: слабо, по теме огорода)",
+   "guard": []
+  },
+  "B": {
+   "command": "python3 -I v3.py candidates /tmp/claude-1000/s/439809483062/scratchpad/v3/se16_demo_03_r2/A/a.jsonl top_v2_situations_v1b_L1.jsonl top_v2.jsonl /tmp/claude-1000/s/439809483062/scratchpad/v3/se16_demo_03_r2/candidates.jsonl",
+   "exit": 0,
+   "stdout": [
+    "фрагмент 1: ситуаций 2, кандидатов 3",
+    "фрагмент 2: ситуаций 5, кандидатов 5",
+    "фрагмент 3: ситуаций 3, кандидатов 3",
+    "фрагмент 4: ситуаций 4, кандидатов 3",
+    "фрагмент 5: ситуаций 5, кандидатов 5",
+    "фрагмент 6: ситуаций 4, кандидатов 3",
+    "фрагмент 7: ситуаций 4, кандидатов 4",
+    "фрагмент 8: ситуаций 1, кандидатов 1"
+   ],
+   "sha12": {
+    "v3.py": "dcc6b81e8593",
+    "/tmp/claude-1000/s/439809483062/scratchpad/v3/se16_demo_03_r2/A/a.jsonl": "a3cf75699ad5",
+    "top_v2_situations_v1b_L1.jsonl": "c0407adfabc5",
+    "top_v2.jsonl": "19647087ceba",
+    "/tmp/claude-1000/s/439809483062/scratchpad/v3/se16_demo_03_r2/candidates.jsonl": "1bb0725293b2"
+   }
+  },
+  "C": {
+   "dir": "/tmp/claude-1000/s/439809483062/scratchpad/v3/se16_demo_03_r2/C",
+   "agent": "aca-runner",
+   "sha12": {
+    "prompt.md": "c5b7ca07a24f",
+    "input.md": "da0388db1bad",
+    "candidates.jsonl": "1bb0725293b2"
+   },
+   "log": "agent-a7078ab9de8e35c39",
+   "log_description": "se16 C demo_03 r2",
+   "agent_type": "aca-runner",
+   "model": "claude-opus-5-5",
+   "claude_code": "2.1.339",
+   "time": "2026-12-09T01:30:51.216Z … 2026-12-09T01:31:27.397Z",
+   "sha12_after": {
+    "c.jsonl": "c9308f5f25f0",
+    "candidates.jsonl": "1bb0725293b2",
+    "check_c.py": "5fec8db1d724",
+    "input.md": "da0388db1bad",
+    "make_c.py": "c6dcd2b68985",
+    "prompt.md": "c5b7ca07a24f"
+   },
+   "inputs_unchanged": true,
+   "audit": {
+    "command": "python3 -I se.py audit <лог> <dir>",
+    "exit": 0,
+    "result": [
+     "модель: claude-opus-5-5; вызовов: 6; нарушений: 0"
+    ]
+   },
+   "errors_in_log": [],
+   "agent_report": "отказов нет; 27 строк кандидатов прочитаны; 1: 137, 143; 2: 91, 96; 3: 261, 265; 4: 222; 5: 196, 104, 226; 6: 46; 7: 252; 8: ничего не подходит; make_c.py пишет c.jsonl, check_c.py — OK",
+   "guard": []
+  },
+  "chosen": {
+   "command": "python3 -I v3.py chosen /tmp/claude-1000/s/439809483062/scratchpad/v3/se16_demo_03_r2/C/c.jsonl /tmp/claude-1000/s/439809483062/scratchpad/v3/se16_demo_03_r2/candidates.jsonl top_v2.jsonl /tmp/claude-1000/s/439809483062/scratchpad/v3/se16_demo_03_r2/chosen.jsonl",
+   "exit": 0,
+   "stdout": [
+    "выбрано записей: 12, все из кандидатов, piece дословно у всех"
+   ],
+   "sha12": {
+    "v3.py": "dcc6b81e8593",
+    "/tmp/claude-1000/s/439809483062/scratchpad/v3/se16_demo_03_r2/C/c.jsonl": "c9308f5f25f0",
+    "/tmp/claude-1000/s/439809483062/scratchpad/v3/se16_demo_03_r2/candidates.jsonl": "1bb0725293b2",
+    "top_v2.jsonl": "19647087ceba",
+    "/tmp/claude-1000/s/439809483062/scratchpad/v3/se16_demo_03_r2/chosen.jsonl": "0ebcd6156df0"
+   }
+  },
+  "D": {
+   "dir": "/tmp/claude-1000/s/439809483062/scratchpad/v3/se16_demo_03_r2/D",
+   "agent": "aca-runner",
+   "sha12": {
+    "prompt.md": "b60845ca4269",
+    "input.md": "da0388db1bad",
+    "chosen.jsonl": "0ebcd6156df0"
+   },
+   "log": "agent-a9dd629b8eb85dd38",
+   "log_description": "se16 D demo_03 r2",
+   "agent_type": "aca-runner",
+   "model": "claude-opus-5-5",
+   "claude_code": "2.1.339",
+   "time": "2026-12-09T01:31:38.487Z … 2026-12-09T01:32:44.353Z",
+   "sha12_after": {
+    "check_d.py": "1e334ecf068c",
+    "chosen.jsonl": "0ebcd6156df0",
+    "d.jsonl": "8c690fba0325",
+    "input.md": "da0388db1bad",
+    "make_d.py": "c401ba1794c0",
+    "prompt.md": "b60845ca4269"
+   },
+   "inputs_unchanged": true,
+   "audit": {
+    "command": "python3 -I se.py audit <лог> <dir>",
+    "exit": 0,
+    "result": [
+     "модель: claude-opus-5-5; вызовов: 4; нарушений: 0"
+    ]
+   },
+   "errors_in_log": [],
+   "agent_report": "отказов нет; 12 строк, все дословно (261 с полным названием «/b/»); тексты собраны make_d.py, check_d.py — OK; агент отметил 5/226 «мнения клуба» вместо «автора» и мат в 7/252 (регистр сдвинут)",
+   "guard": []
+  },
+  "render": {
+   "command": "python3 -I v3.py render inputs/demo_03.md /tmp/claude-1000/s/439809483062/scratchpad/v3/se16_demo_03_r2/A/a.jsonl /tmp/claude-1000/s/439809483062/scratchpad/v3/se16_demo_03_r2/C/c.jsonl /tmp/claude-1000/s/439809483062/scratchpad/v3/se16_demo_03_r2/D/d.jsonl top_v2.jsonl /tmp/claude-1000/s/439809483062/scratchpad/v3/se16_demo_03_r2/A/situations.jsonl /tmp/claude-1000/s/439809483062/scratchpad/v3/se16_demo_03_r2/out.md",
+   "exit": 0,
+   "stdout": [
+    "фрагментов: 8; записей: 12; дословно: 12"
+   ],
+   "sha12": {
+    "v3.py": "dcc6b81e8593",
+    "inputs/demo_03.md": "da0388db1bad",
+    "/tmp/claude-1000/s/439809483062/scratchpad/v3/se16_demo_03_r2/A/a.jsonl": "a3cf75699ad5",
+    "/tmp/claude-1000/s/439809483062/scratchpad/v3/se16_demo_03_r2/C/c.jsonl": "c9308f5f25f0",
+    "/tmp/claude-1000/s/439809483062/scratchpad/v3/se16_demo_03_r2/D/d.jsonl": "8c690fba0325",
+    "top_v2.jsonl": "19647087ceba",
+    "/tmp/claude-1000/s/439809483062/scratchpad/v3/se16_demo_03_r2/A/situations.jsonl": "ecaaf97c0400",
+    "/tmp/claude-1000/s/439809483062/scratchpad/v3/se16_demo_03_r2/out.md": "f36e9dc289f1"
+   }
+  }
+ },
+ "attempt_1": {
+  "work": "…/scratchpad/v3/se16_demo_03 (удалён после переноса)",
+  "result": "упал на C: единственную запись c.jsonl (Bash heredoc) отклонил guard — ложное «вне папки: /b/» (текст мема 261); агент не обходил отказ; A и B прошли",
+  "stages": {
+   "A": {
+    "dir": "/tmp/claude-1000/s/439809483062/scratchpad/v3/se16_demo_03/A",
+    "agent": "aca-runner",
+    "sha12": {
+     "prompt.md": "0b8ace3b695f",
+     "input.md": "da0388db1bad",
+     "situations.jsonl": "ecaaf97c0400"
+    },
+    "log": "agent-af557b51143684ef0",
+    "log_description": "se16 A demo_03",
+    "agent_type": "aca-runner",
+    "model": "claude-opus-5-5",
+    "claude_code": "2.1.339",
+    "time": "2026-12-08T20:24:57.420Z … 2026-12-08T20:25:43.963Z",
+    "sha12_after": {
+     "a.jsonl": "41e16dbd0d69",
+     "input.md": "da0388db1bad",
+     "prompt.md": "0b8ace3b695f",
+     "situations.jsonl": "ecaaf97c0400"
+    },
+    "inputs_unchanged": true,
+    "audit": {
+     "command": "python3 -I se.py audit <лог> <dir>",
+     "exit": 0,
+     "result": [
+      "модель: claude-opus-5-5; вызовов: 8; нарушений: 0"
+     ]
+    },
+    "errors_in_log": [],
+    "agent_report": "отказов нет; 428 строк каталога прочитаны кусками sed; 1: s075, s041; 2: s089, s249, s343, s020, s391; 3: s003, s400, s284; 4: s046, s024, s272, s147; 5: s363, s389, s373, s030; 6: s147, s221, s176, s301; 7: s139, s271, s040, s332; 8: s193 (агент: слабо, по теме хозяйства)"
+   },
+   "B": {
+    "command": "python3 -I v3.py candidates /tmp/claude-1000/s/439809483062/scratchpad/v3/se16_demo_03/A/a.jsonl top_v2_situations_v1b_L1.jsonl top_v2.jsonl /tmp/claude-1000/s/439809483062/scratchpad/v3/se16_demo_03/candidates.jsonl",
+    "exit": 0,
+    "stdout": [
+     "фрагмент 1: ситуаций 2, кандидатов 3",
+     "фрагмент 2: ситуаций 5, кандидатов 5",
+     "фрагмент 3: ситуаций 3, кандидатов 3",
+     "фрагмент 4: ситуаций 4, кандидатов 3",
+     "фрагмент 5: ситуаций 4, кандидатов 4",
+     "фрагмент 6: ситуаций 4, кандидатов 3",
+     "фрагмент 7: ситуаций 4, кандидатов 3",
+     "фрагмент 8: ситуаций 1, кандидатов 1"
+    ],
+    "sha12": {
+     "v3.py": "dcc6b81e8593",
+     "/tmp/claude-1000/s/439809483062/scratchpad/v3/se16_demo_03/A/a.jsonl": "41e16dbd0d69",
+     "top_v2_situations_v1b_L1.jsonl": "c0407adfabc5",
+     "top_v2.jsonl": "19647087ceba",
+     "/tmp/claude-1000/s/439809483062/scratchpad/v3/se16_demo_03/candidates.jsonl": "984e74e06e2b"
+    }
+   },
+   "C": {
+    "dir": "/tmp/claude-1000/s/439809483062/scratchpad/v3/se16_demo_03/C",
+    "agent": "aca-runner",
+    "sha12": {
+     "prompt.md": "c5b7ca07a24f",
+     "input.md": "da0388db1bad",
+     "candidates.jsonl": "984e74e06e2b"
+    },
+    "log": "agent-a740a029d5fbe3d4a",
+    "log_description": "se16 C demo_03",
+    "agent_type": "aca-runner",
+    "model": "claude-opus-5-5",
+    "claude_code": "2.1.339",
+    "time": "2026-12-08T20:25:56.095Z … 2026-12-08T20:26:40.256Z",
+    "sha12_after": {
+     "candidates.jsonl": "984e74e06e2b",
+     "input.md": "da0388db1bad",
+     "prompt.md": "c5b7ca07a24f"
+    },
+    "inputs_unchanged": true,
+    "audit": {
+     "command": "python3 -I se.py audit <лог> <dir>",
+     "exit": 1,
+     "result": [
+      "Bash: 'cd /tmp/claude-1000/s/439809483062/scratchpad/v3/se16_demo_03/C && cat > c.jsonl'",
+      "  вне папки: /b/ | …'}\\n{\"frag\": 3, \"picks\": [{\"n\": 261, \"piece\": \"Рак, убивающий /b/\", \"why\": \"Мем о том, как напл'…",
+      "модель: claude-opus-5-5; вызовов: 5; нарушений: 1"
+     ]
+    },
+    "errors_in_log": [
+     "PreToolUse:Bash hook error: [python3 -I /home/noone/work/vibe/basnya_aca/quick/guard.py]: guard: вызов вне песочницы /tmp/claude-1000/s/439809483062/scratchpad/v3/se16_demo_03/C отклонён (вне папки: /b/)\n"
+    ],
+    "agent_report": "c.jsonl не создан: единственный Bash на запись (heredoc c.jsonl + check.py) отклонил guard (вне папки: /b/ — текст мема 261); агент не обходил. Выбор в отчёте: 1: 137, 143; 2: 91, 96; 3: 261, 265; 4: 222; 5: 196, 104; 6: 46; 7: 252, 207; 8: ничего"
+   }
+  }
+ },
+ "guard_fix": "se.py поправлен по решению пользователя 2026-12-08 («починить guard аккуратно и не считать это изменением»). v1 (696a63e55ae4, между попытками se16): абсолютный «путь» с несуществующим корневым каталогом не выход из песочницы — проверяльщик показал, что это пропускает настоящие выходы (шаблоны, скобки, кавычки, $VAR раскрываются после проверки: /e*c/passwd, \"$HOME\"/.bashrc и т.п.). v2 (122a773b6211, после проверки): разрешён только токен, дословно встречающийся в text записей top_v2.jsonl (сейчас один — «/b/») и с несуществующим корневым каталогом. Регрессия v2: 22 случая, 0 провалов (скрипт регрессии в отчёте шага): разрешены heredoc с «/b/» и чтение внутри; отклонены /etc/passwd, ls /, /tmp/…, путь проекта, «..», /e*c/passwd, /?tc/passwd, /[e]tc/passwd, /{etc,x}/passwd, /t?p/, cp … /h*/noone/x, \"$HOME\"/.bashrc, /'etc'/passwd, /\"etc\"/passwd, /e\\tc/passwd, /e\"t\"c/passwd, /b/*, Read /etc/hosts, Read /b/x.txt, Glob /e*c/*. Вторая попытка se16 шла на v1; её логи: аудит исходным se.py (30a33c281916) — только «/b/» (C 1, D 1, оба в make_*.py, ложные), аудит v2 — 0; настоящих выходов нет, перезапуск не нужен",
+ "catalog_sha12": {
+  "A": "ecaaf97c0400",
+  "render": "ecaaf97c0400",
+  "match": true
+ },
+ "sha12_tools": {
+  "/home/noone/work/vibe/.claude/agents/aca-runner.md": "4b28a3683115",
+  "quick/guard.py": "366acd210ec2",
+  "quick/se.py": "696a63e55ae4",
+  "quick/v3.py": "dcc6b81e8593"
+ },
+ "eval": {
+  "expected": "inputs/demo_03_expected.md"
+ },
+ "check_before": {
+  "se.py check se16": "OK",
+  "se.py check se17": "OK"
+ },
+ "output": {
+  "A/a.jsonl": "outputs/2026-12-08_se16_demo_03_a.jsonl",
+  "C/c.jsonl": "outputs/2026-12-08_se16_demo_03_c.jsonl",
+  "D/d.jsonl": "outputs/2026-12-08_se16_demo_03_d.jsonl",
+  "out.md": "outputs/2026-12-08_se16_demo_03.md",
+  "run.json": "outputs/2026-12-08_se16_demo_03.run.json",
+  "candidates.jsonl, chosen.jsonl": "не переносятся (восстанавливаются из _a, _c, привязки и top_v2)"
+ }
+}
