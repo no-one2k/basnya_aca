@@ -2,7 +2,9 @@
 
 python3 -I v3.py candidates <a.jsonl> <map.jsonl> <top.jsonl> <out.jsonl>
 python3 -I v3.py chosen <c.jsonl> <candidates.jsonl> <top.jsonl> <out.jsonl>
-python3 -I v3.py render <input.md> <a.jsonl> <c.jsonl> <d.jsonl> <top.jsonl> <situations.jsonl> <out.md>
+python3 -I v3.py round2 <a.jsonl> <candidates.jsonl> <c.jsonl> --min-b N <round1.jsonl>
+python3 -I v3.py render <input.md> <a.jsonl> <c.jsonl> <d.jsonl> [<a2.jsonl> <c2.jsonl> <d2.jsonl> …] <top.jsonl> <situations.jsonl> <out.md>
+  render takes one a/c/d triple per round (step 5e); with two or more rounds every record is marked with its round
 """
 import json, os, re, sys
 from collections import defaultdict
@@ -87,44 +89,75 @@ def label(piece, text):
     return "обыграно" if len(body) < len(text.splitlines()) else "НЕТ ОТСЫЛКИ"
 
 
-def render(inp, a, c, d, top_p, sit, out):
+def round2(a, cand_p, c, min_b, out):
+    """Snippets for round 2 (step 5e): C chose nothing or B gave fewer than min_b candidates."""
+    nc, picked, res = defaultdict(int), {x["frag"]: len(x["picks"]) for x in rows(c)}, []
+    for x in rows(cand_p):
+        nc[x["frag"]] += 1
+    for f in rows(a):
+        k, m = nc[f["frag"]], picked.get(f["frag"], 0)
+        why = [w for w, hit in ((f"кандидатов {k} < {min_b}", k < min_b), ("C ничего не выбрал", m == 0)) if hit]
+        print(f"фрагмент {f['frag']}: кандидатов {k}, выбрано {m}" + (f" → раунд 2 ({'; '.join(why)})" if why else ""))
+        res += [json.dumps({"frag": f["frag"], "s": f["s"]}, ensure_ascii=False)] if why else []
+    write(out, res)
+    print(f"в раунд 2: {len(res)} фрагм.")
+
+
+def render(inp, *rest):
+    *trip, top_p, sit, out = rest
+    if not trip or len(trip) % 3:
+        sys.exit("ошибка: render ждёт тройки a/c/d по раундам")
     recs, names = top(top_p), {x["id"]: x["name"] for x in rows(sit)}
     parts = re.split(r"^## (\d+)\s*$", open(inp, encoding="utf-8").read(), flags=re.M)
     frags = {int(parts[i]): parts[i + 1].strip() for i in range(1, len(parts), 2)}
-    a_by = {x["frag"]: x for x in rows(a)}
-    dr = rows(d)
-    ch, rw = defaultdict(list), {(x["frag"], x["n"]): x["text"] for x in dr}
-    if len(rw) < len(dr):
-        sys.exit("ошибка: в d.jsonl пара (frag, n) повторяется")
-    for p in picks(c, recs):
-        ch[p["frag"]].append(p)
-    extra = [k for k in rw if k not in {(p["frag"], p["n"]) for v in ch.values() for p in v}]
-    if extra:
-        sys.exit(f"ошибка: строки D без пары в выборе C (frag, n): {extra}")
+    rounds = []  # per round: (A by frag, C picks by frag, D texts by (frag, n))
+    for a, c, d in zip(trip[::3], trip[1::3], trip[2::3]):
+        dr, ch = rows(d), defaultdict(list)
+        rw = {(x["frag"], x["n"]): x["text"] for x in dr}
+        if len(rw) < len(dr):
+            sys.exit(f"ошибка: в {d} пара (frag, n) повторяется")
+        for p in picks(c, recs):
+            ch[p["frag"]].append(p)
+        extra = [k for k in rw if k not in {(p["frag"], p["n"]) for v in ch.values() for p in v}]
+        if extra:
+            sys.exit(f"ошибка: строки D без пары в выборе C (frag, n) в {d}: {extra}")
+        rounds.append(({x["frag"]: x for x in rows(a)}, ch, rw))
+    many = len(rounds) > 1
     md, labels = [], defaultdict(int)
     for n, txt in frags.items():
         md += [f"## {n}", "", *(f"> {x}" for x in txt.splitlines()), ""]
-        sa = a_by.get(n, {"s": [], "why": {}})
-        md += [f"Ситуации: " + ("; ".join(f"{names.get(s, s + ' (НЕТ В КАТАЛОГЕ)')} — {sa['why'].get(s, '')}"
-                                         for s in sa["s"]) or "нет"), ""]
-        md += [] if ch[n] else ["ничего не подходит", ""]
-        for i, p in enumerate(ch[n], 1):
-            r, t = recs[p["n"]][1], rw.get((n, p["n"]), "")
-            lb = label(p["piece"], t) if t else "НЕТ ТЕКСТА D"
-            labels[lb] += 1
-            q = p["piece"] if p["piece"][0] + p["piece"][-1] in ("«»", '""', "„“") else f"«{p['piece']}»"
-            md += [f"{i}. запись {p['n']} — {q}",
-                   f"   - источник: {', '.join(x for x in (r['work'], r['section'], r['author']) if x)}",
-                   f"   - ссылка: {r['url']}", f"   - почему: {p['why']}",
-                   f"   - переписано ({lb}): " + (t or "—").replace("\n", "\n     "), ""]
+        for r_i, (a_by, ch, rw) in enumerate(rounds, 1):
+            if many and n not in a_by:
+                continue  # this round did not run on the snippet
+            sa = a_by.get(n, {"s": [], "why": {}})
+            md += [f"Ситуации{f' (раунд {r_i})' if many else ''}: "
+                   + ("; ".join(f"{names.get(s, s + ' (НЕТ В КАТАЛОГЕ)')} — {sa['why'].get(s, '')}"
+                                for s in sa["s"]) or "нет"), ""]
+        md += [] if any(ch[n] for _, ch, _ in rounds) else ["ничего не подходит", ""]
+        i = 0
+        for r_i, (_, ch, rw) in enumerate(rounds, 1):
+            for p in ch[n]:
+                i += 1
+                r, t = recs[p["n"]][1], rw.get((n, p["n"]), "")
+                lb = label(p["piece"], t) if t else "НЕТ ТЕКСТА D"
+                labels[(r_i, lb)] += 1
+                q = p["piece"] if p["piece"][0] + p["piece"][-1] in ("«»", '""', "„“") else f"«{p['piece']}»"
+                md += [f"{i}. запись {p['n']}{f' (раунд {r_i})' if many else ''} — {q}",
+                       f"   - источник: {', '.join(x for x in (r['work'], r['section'], r['author']) if x)}",
+                       f"   - ссылка: {r['url']}", f"   - почему: {p['why']}",
+                       f"   - переписано ({lb}): " + (t or "—").replace("\n", "\n     "), ""]
     write(out, md)
     print(f"фрагментов: {len(frags)}; записей: {sum(labels.values())}; "
-          + ", ".join(f"{k}: {v}" for k, v in labels.items()))
+          + ", ".join(f"{f'раунд {r} ' if many else ''}{k}: {v}" for (r, k), v in labels.items()))
 
 
 if __name__ == "__main__":
     a = sys.argv[1:]
-    cmds = {"candidates": (candidates, 4), "chosen": (chosen, 4), "render": (render, 7)}
+    cmds = {"candidates": (candidates, 4), "chosen": (chosen, 4)}
     if a[:1] and a[0] in cmds and len(a) == cmds[a[0]][1] + 1:
         sys.exit(cmds[a[0]][0](*a[1:]))
+    if a[:1] == ["round2"] and len(a) == 7 and a[4] == "--min-b" and a[5].isdigit():
+        sys.exit(round2(a[1], a[2], a[3], int(a[5]), a[6]))
+    if a[:1] == ["render"] and len(a) >= 8 and (len(a) - 5) % 3 == 0:
+        sys.exit(render(*a[1:]))
     sys.exit(__doc__)
