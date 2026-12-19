@@ -1,0 +1,269 @@
+{"n": 1, "s": ["state_L2_s060", "state_L2_s045"]}
+{"n": 2, "s": ["state_L2_s013", "state_L2_s068"]}
+{"n": 3, "s": ["state_L2_s011", "state_L2_s004"]}
+{"n": 4, "s": ["state_L2_s070"]}
+{"n": 5, "s": ["state_L2_s048", "state_L2_s005"]}
+{"n": 6, "s": ["state_L2_s025", "state_L2_s034"]}
+{"n": 7, "s": ["state_L2_s072", "state_L2_s073"]}
+{"n": 8, "s": ["state_L2_s061"]}
+{"n": 9, "s": ["state_L2_s068", "state_L2_s075"]}
+{"n": 10, "s": ["state_L2_s044", "state_L2_s039"]}
+{"n": 11, "s": ["state_L2_s064"]}
+{"n": 12, "s": ["state_L2_s058"]}
+{"n": 13, "s": ["state_L2_s026", "state_L2_s033"]}
+{"n": 14, "s": ["state_L2_s045"]}
+{"n": 15, "s": ["state_L2_s033", "state_L2_s054"]}
+{"n": 16, "s": ["state_L2_s024", "state_L2_s051"]}
+{"n": 17, "s": ["state_L2_s027"]}
+{"n": 18, "s": ["state_L2_s040", "state_L2_s021"]}
+{"n": 19, "s": ["state_L2_s052", "state_L2_s053"]}
+{"n": 20, "s": ["state_L2_s027"]}
+{"n": 21, "s": ["state_L2_s044", "state_L2_s019"]}
+{"n": 22, "s": ["state_L2_s037", "state_L2_s044"]}
+{"n": 23, "s": ["state_L2_s045", "state_L2_s013"]}
+{"n": 24, "s": ["state_L2_s008", "state_L2_s005"]}
+{"n": 25, "s": ["state_L2_s028"]}
+{"n": 26, "s": ["state_L2_s079"]}
+{"n": 27, "s": ["state_L2_s060", "state_L2_s085"]}
+{"n": 28, "s": ["state_L2_s012"]}
+{"n": 29, "s": ["state_L2_s075", "state_L2_s042"]}
+{"n": 30, "s": ["state_L2_s068", "state_L2_s039"]}
+{"n": 31, "s": ["state_L2_s073", "state_L2_s075"]}
+{"n": 32, "s": ["state_L2_s029"]}
+{"n": 33, "s": ["state_L2_s075", "state_L2_s018"]}
+{"n": 34, "s": ["state_L2_s084", "state_L2_s044"]}
+{"n": 35, "s": ["state_L2_s034"]}
+{"n": 36, "s": ["state_L2_s018"]}
+{"n": 37, "s": ["state_L2_s068", "state_L2_s043"]}
+{"n": 38, "s": ["state_L2_s008", "state_L2_s010"]}
+{"n": 39, "s": ["state_L2_s043"]}
+{"n": 40, "s": ["state_L2_s060", "state_L2_s046"]}
+{"n": 41, "s": ["state_L2_s003"]}
+{"n": 42, "s": ["state_L2_s046", "state_L2_s072"]}
+{"n": 43, "s": ["state_L2_s068", "state_L2_s059"]}
+{"n": 44, "s": ["state_L2_s081"]}
+{"n": 45, "s": ["state_L2_s069"]}
+{"n": 46, "s": ["state_L2_s073"]}
+{"n": 47, "s": ["state_L2_s055", "state_L2_s029"]}
+{"n": 48, "s": ["state_L2_s040"]}
+{"n": 49, "s": ["state_L2_s023"]}
+{"n": 50, "s": ["state_L2_s030", "state_L2_s022"]}
+{"n": 51, "s": ["state_L2_s080", "state_L2_s078"]}
+{"n": 52, "s": ["state_L2_s032", "state_L2_s026"]}
+{"n": 53, "s": ["state_L2_s015"]}
+{"n": 54, "s": ["state_L2_s029", "state_L2_s031"]}
+{"n": 55, "s": ["state_L2_s069", "state_L2_s058"]}
+{"n": 56, "s": ["state_L2_s033"]}
+{"n": 57, "s": ["state_L2_s022"]}
+{"n": 58, "s": ["state_L2_s020", "state_L2_s065"]}
+{"n": 59, "s": ["state_L2_s045", "state_L2_s053"]}
+{"n": 60, "s": ["state_L2_s012", "state_L2_s051"]}
+{"n": 61, "s": ["state_L2_s029"]}
+{"n": 62, "s": ["state_L2_s018"]}
+{"n": 63, "s": ["state_L2_s033"]}
+{"n": 64, "s": ["state_L2_s076", "state_L2_s049"]}
+{"n": 65, "s": ["state_L2_s023", "state_L2_s013"]}
+{"n": 66, "s": ["state_L2_s061"]}
+{"n": 67, "s": ["state_L2_s025"]}
+{"n": 68, "s": ["state_L2_s054", "state_L2_s003"]}
+{"n": 69, "s": ["state_L2_s033"]}
+{"n": 70, "s": ["state_L2_s019", "state_L2_s010"]}
+{"n": 71, "s": ["state_L2_s013"]}
+{"n": 72, "s": ["state_L2_s060", "state_L2_s036"]}
+{"n": 73, "s": ["state_L2_s058", "state_L2_s048"]}
+{"n": 74, "s": ["state_L2_s020", "state_L2_s061"]}
+{"n": 75, "s": ["state_L2_s047", "state_L2_s039"]}
+{"n": 76, "s": ["state_L2_s043"]}
+{"n": 77, "s": ["state_L2_s012", "state_L2_s082"]}
+{"n": 78, "s": ["state_L2_s069", "state_L2_s042"]}
+{"n": 79, "s": ["state_L2_s015", "state_L2_s045"]}
+{"n": 80, "s": ["state_L2_s060", "state_L2_s007"]}
+{"n": 81, "s": ["state_L2_s065"]}
+{"n": 82, "s": ["state_L2_s060"]}
+{"n": 83, "s": ["state_L2_s046"]}
+{"n": 84, "s": ["state_L2_s057", "state_L2_s060"]}
+{"n": 85, "s": ["state_L2_s061", "state_L2_s059"]}
+{"n": 86, "s": ["state_L2_s008", "state_L2_s010"]}
+{"n": 87, "s": ["state_L2_s017"]}
+{"n": 88, "s": ["state_L2_s060", "state_L2_s080"]}
+{"n": 89, "s": ["state_L2_s005", "state_L2_s016"]}
+{"n": 90, "s": ["state_L2_s016"]}
+{"n": 91, "s": ["state_L2_s017", "state_L2_s013"]}
+{"n": 92, "s": ["state_L2_s025", "state_L2_s047"]}
+{"n": 93, "s": ["state_L2_s034"]}
+{"n": 94, "s": ["state_L2_s084"]}
+{"n": 95, "s": ["state_L2_s013"]}
+{"n": 96, "s": ["state_L2_s035", "state_L2_s059", "state_L2_s067"]}
+{"n": 97, "s": ["state_L2_s042"]}
+{"n": 98, "s": ["state_L2_s053"]}
+{"n": 99, "s": ["state_L2_s056", "state_L2_s076"]}
+{"n": 100, "s": ["state_L2_s002", "state_L2_s004"]}
+{"n": 101, "s": ["state_L2_s070"]}
+{"n": 102, "s": ["state_L2_s036"]}
+{"n": 103, "s": ["state_L2_s072"]}
+{"n": 104, "s": ["state_L2_s007"]}
+{"n": 105, "s": ["state_L2_s070", "state_L2_s042"]}
+{"n": 106, "s": ["state_L2_s022"]}
+{"n": 107, "s": ["state_L2_s002", "state_L2_s016"]}
+{"n": 108, "s": ["state_L2_s083", "state_L2_s071"]}
+{"n": 109, "s": ["state_L2_s050", "state_L2_s044"]}
+{"n": 110, "s": ["state_L2_s076", "state_L2_s062"]}
+{"n": 111, "s": ["state_L2_s047"]}
+{"n": 112, "s": ["state_L2_s066", "state_L2_s014"]}
+{"n": 113, "s": ["state_L2_s014"]}
+{"n": 114, "s": ["state_L2_s061", "state_L2_s081"]}
+{"n": 115, "s": ["state_L2_s071", "state_L2_s061"]}
+{"n": 116, "s": ["state_L2_s044", "state_L2_s048"]}
+{"n": 117, "s": ["state_L2_s063", "state_L2_s041"]}
+{"n": 118, "s": ["state_L2_s048"]}
+{"n": 119, "s": ["state_L2_s024"]}
+{"n": 120, "s": ["state_L2_s033", "state_L2_s002"]}
+{"n": 121, "s": ["state_L2_s053"]}
+{"n": 122, "s": ["state_L2_s001", "state_L2_s017"]}
+{"n": 123, "s": ["state_L2_s037", "state_L2_s021"]}
+{"n": 124, "s": ["state_L2_s022", "state_L2_s014"]}
+{"n": 125, "s": ["state_L2_s045"]}
+{"n": 126, "s": ["state_L2_s033"]}
+{"n": 127, "s": ["state_L2_s064"]}
+{"n": 128, "s": ["state_L2_s052", "state_L2_s003"]}
+{"n": 129, "s": ["state_L2_s064", "state_L2_s003"]}
+{"n": 130, "s": ["state_L2_s065"]}
+{"n": 131, "s": ["state_L2_s050", "state_L2_s006"]}
+{"n": 132, "s": ["state_L2_s041", "state_L2_s033"]}
+{"n": 133, "s": ["state_L2_s006", "state_L2_s043"]}
+{"n": 134, "s": ["state_L2_s006", "state_L2_s055"]}
+{"n": 135, "s": ["state_L2_s018"]}
+{"n": 136, "s": ["state_L2_s044", "state_L2_s021"]}
+{"n": 137, "s": ["state_L2_s027"]}
+{"n": 138, "s": ["state_L2_s039", "state_L2_s035"]}
+{"n": 139, "s": ["state_L2_s044", "state_L2_s013"]}
+{"n": 140, "s": ["state_L2_s064", "state_L2_s021"]}
+{"n": 141, "s": ["state_L2_s064", "state_L2_s049"]}
+{"n": 142, "s": ["state_L2_s015", "state_L2_s027"]}
+{"n": 143, "s": ["state_L2_s002", "state_L2_s078"]}
+{"n": 144, "s": ["state_L2_s033"]}
+{"n": 145, "s": ["state_L2_s081"]}
+{"n": 146, "s": ["state_L2_s077", "state_L2_s032"]}
+{"n": 147, "s": ["state_L2_s026"]}
+{"n": 148, "s": ["state_L2_s035"]}
+{"n": 149, "s": ["state_L2_s056"]}
+{"n": 150, "s": ["state_L2_s027", "state_L2_s046"]}
+{"n": 151, "s": ["state_L2_s031"]}
+{"n": 152, "s": ["state_L2_s025"]}
+{"n": 153, "s": ["state_L2_s037"]}
+{"n": 154, "s": ["state_L2_s040", "state_L2_s037"]}
+{"n": 155, "s": ["state_L2_s056", "state_L2_s037"]}
+{"n": 156, "s": ["state_L2_s005"]}
+{"n": 157, "s": ["state_L2_s032"]}
+{"n": 158, "s": ["state_L2_s011"]}
+{"n": 159, "s": ["state_L2_s009", "state_L2_s011"]}
+{"n": 160, "s": ["state_L2_s023", "state_L2_s001"]}
+{"n": 161, "s": ["state_L2_s019", "state_L2_s066"]}
+{"n": 162, "s": ["state_L2_s026"]}
+{"n": 163, "s": ["state_L2_s008", "state_L2_s006"]}
+{"n": 164, "s": ["state_L2_s078", "state_L2_s066"]}
+{"n": 165, "s": ["state_L2_s011"]}
+{"n": 166, "s": ["state_L2_s011", "state_L2_s006"]}
+{"n": 167, "s": ["state_L2_s045", "state_L2_s015"]}
+{"n": 168, "s": ["state_L2_s001", "state_L2_s034"]}
+{"n": 169, "s": ["state_L2_s038"]}
+{"n": 170, "s": ["state_L2_s066"]}
+{"n": 171, "s": ["state_L2_s060", "state_L2_s035"]}
+{"n": 172, "s": ["state_L2_s044", "state_L2_s041"]}
+{"n": 173, "s": ["state_L2_s039", "state_L2_s073"]}
+{"n": 174, "s": ["state_L2_s051", "state_L2_s080"]}
+{"n": 175, "s": ["state_L2_s027"]}
+{"n": 176, "s": ["state_L2_s077", "state_L2_s010"]}
+{"n": 177, "s": ["state_L2_s066", "state_L2_s005"]}
+{"n": 178, "s": ["state_L2_s041"]}
+{"n": 179, "s": ["state_L2_s001"]}
+{"n": 180, "s": ["state_L2_s063", "state_L2_s075"]}
+{"n": 181, "s": ["state_L2_s070"]}
+{"n": 182, "s": ["state_L2_s070"]}
+{"n": 183, "s": ["state_L2_s070"]}
+{"n": 184, "s": ["state_L2_s062"]}
+{"n": 185, "s": ["state_L2_s082"]}
+{"n": 186, "s": ["state_L2_s033"]}
+{"n": 187, "s": ["state_L2_s013"]}
+{"n": 188, "s": ["state_L2_s039"]}
+{"n": 189, "s": ["state_L2_s044", "state_L2_s012"]}
+{"n": 190, "s": ["state_L2_s060", "state_L2_s072"]}
+{"n": 191, "s": ["state_L2_s042"]}
+{"n": 192, "s": ["state_L2_s061", "state_L2_s077"]}
+{"n": 193, "s": ["state_L2_s005"]}
+{"n": 194, "s": ["state_L2_s085"]}
+{"n": 195, "s": ["state_L2_s004", "state_L2_s005"]}
+{"n": 196, "s": ["state_L2_s057"]}
+{"n": 197, "s": ["state_L2_s028"]}
+{"n": 198, "s": ["state_L2_s047"]}
+{"n": 199, "s": ["state_L2_s085"]}
+{"n": 200, "s": ["state_L2_s045", "state_L2_s019"]}
+{"n": 201, "s": ["state_L2_s006"]}
+{"n": 202, "s": ["state_L2_s083", "state_L2_s050"]}
+{"n": 203, "s": ["state_L2_s048", "state_L2_s030"]}
+{"n": 204, "s": ["state_L2_s013"]}
+{"n": 205, "s": ["state_L2_s050", "state_L2_s001"]}
+{"n": 206, "s": ["state_L2_s048"]}
+{"n": 207, "s": ["state_L2_s004", "state_L2_s016"]}
+{"n": 208, "s": ["state_L2_s019", "state_L2_s071"]}
+{"n": 209, "s": ["state_L2_s068"]}
+{"n": 210, "s": ["state_L2_s070", "state_L2_s075"]}
+{"n": 211, "s": ["state_L2_s019", "state_L2_s061"]}
+{"n": 212, "s": ["state_L2_s074", "state_L2_s076"]}
+{"n": 213, "s": ["state_L2_s018"]}
+{"n": 214, "s": ["state_L2_s036", "state_L2_s035"]}
+{"n": 215, "s": ["state_L2_s023", "state_L2_s002"]}
+{"n": 216, "s": ["state_L2_s042", "state_L2_s075"]}
+{"n": 217, "s": ["state_L2_s007", "state_L2_s044"]}
+{"n": 218, "s": ["state_L2_s059"]}
+{"n": 219, "s": ["state_L2_s061", "state_L2_s056"]}
+{"n": 220, "s": ["state_L2_s036"]}
+{"n": 221, "s": ["state_L2_s078"]}
+{"n": 222, "s": ["state_L2_s079", "state_L2_s065"]}
+{"n": 223, "s": ["state_L2_s028", "state_L2_s031"]}
+{"n": 224, "s": ["state_L2_s037", "state_L2_s063"]}
+{"n": 225, "s": ["state_L2_s028", "state_L2_s074"]}
+{"n": 226, "s": ["state_L2_s060"]}
+{"n": 227, "s": ["state_L2_s040"]}
+{"n": 228, "s": ["state_L2_s011", "state_L2_s018"]}
+{"n": 229, "s": ["state_L2_s048", "state_L2_s046"]}
+{"n": 230, "s": ["state_L2_s021"]}
+{"n": 231, "s": ["state_L2_s039", "state_L2_s063"]}
+{"n": 232, "s": ["state_L2_s042", "state_L2_s016"]}
+{"n": 233, "s": ["state_L2_s051"]}
+{"n": 234, "s": ["state_L2_s002", "state_L2_s020"]}
+{"n": 235, "s": ["state_L2_s082"]}
+{"n": 236, "s": ["state_L2_s002", "state_L2_s046"]}
+{"n": 237, "s": ["state_L2_s002"]}
+{"n": 238, "s": ["state_L2_s068", "state_L2_s009"]}
+{"n": 239, "s": ["state_L2_s001"]}
+{"n": 240, "s": ["state_L2_s041"]}
+{"n": 241, "s": ["state_L2_s020", "state_L2_s010"]}
+{"n": 242, "s": ["state_L2_s001", "state_L2_s067"]}
+{"n": 243, "s": ["state_L2_s045"]}
+{"n": 244, "s": ["state_L2_s051"]}
+{"n": 245, "s": ["state_L2_s083", "state_L2_s001"]}
+{"n": 246, "s": ["state_L2_s045"]}
+{"n": 247, "s": ["state_L2_s043"]}
+{"n": 248, "s": ["state_L2_s025"]}
+{"n": 249, "s": ["state_L2_s039", "state_L2_s006"]}
+{"n": 250, "s": ["state_L2_s006"]}
+{"n": 251, "s": ["state_L2_s001"]}
+{"n": 252, "s": ["state_L2_s049"]}
+{"n": 253, "s": ["state_L2_s042"]}
+{"n": 254, "s": ["state_L2_s029"]}
+{"n": 255, "s": ["state_L2_s025"]}
+{"n": 256, "s": ["state_L2_s043"]}
+{"n": 257, "s": ["state_L2_s002"]}
+{"n": 258, "s": ["state_L2_s001"]}
+{"n": 259, "s": ["state_L2_s039", "state_L2_s007"]}
+{"n": 260, "s": ["state_L2_s066"]}
+{"n": 261, "s": ["state_L2_s021", "state_L2_s023"]}
+{"n": 262, "s": ["state_L2_s067", "state_L2_s072"]}
+{"n": 263, "s": ["state_L2_s045"]}
+{"n": 264, "s": ["state_L2_s009"]}
+{"n": 265, "s": ["state_L2_s046"]}
+{"n": 266, "s": ["state_L2_s039"]}
+{"n": 267, "s": ["state_L2_s029"]}
+{"n": 268, "s": ["state_L2_s043"]}
+{"n": 269, "s": ["state_L2_s006"]}

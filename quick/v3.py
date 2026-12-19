@@ -3,6 +3,9 @@
 python3 -I v3.py candidates <a.jsonl> <map.jsonl> <top.jsonl> <out.jsonl>
 python3 -I v3.py chosen <c.jsonl> <candidates.jsonl> <top.jsonl> <out.jsonl>
 python3 -I v3.py round2 <a.jsonl> <candidates.jsonl> <c.jsonl> --min-b N <round1.jsonl>
+python3 -I v3.py prefix <aspect_> <in.jsonl> <out.jsonl>   (step 5ж: ids of an aspect catalog/map/a2 get the prefix)
+python3 -I v3.py union <out.jsonl> <a2_1.jsonl> <a2_2.jsonl> …   (step 5ж: one a2 per snippet, s and why of all aspects)
+python3 -I v3.py concat <out.jsonl> <in_1.jsonl> <in_2.jsonl> …   (step 5ж: lines of all files byte for byte; catalog ids must not repeat)
 python3 -I v3.py render <input.md> <a.jsonl> <c.jsonl> <d.jsonl> [<a2.jsonl> <c2.jsonl> <d2.jsonl> …] <top.jsonl> <situations.jsonl> <out.md>
   render takes one a/c/d triple per round (step 5e); with two or more rounds every record is marked with its round
 """
@@ -103,6 +106,44 @@ def round2(a, cand_p, c, min_b, out):
     print(f"в раунд 2: {len(res)} фрагм.")
 
 
+def prefix(p, pre, out):  # step 5ж: catalog rows (id), map rows (s), a2 rows (s, why) get the aspect prefix
+    res = []
+    for x in rows(p):
+        if "id" in x:
+            x = {**x, "id": pre + x["id"]}
+        if "s" in x:
+            x = {**x, "s": [pre + s for s in x["s"]]}
+        if "why" in x:
+            x = {**x, "why": {pre + k: v for k, v in x["why"].items()}}
+        res.append(json.dumps(x, ensure_ascii=False))
+    write(out, res)
+
+
+def union(out, *paths):  # step 5ж: same snippets in every aspect file; s and why of all aspects, order of the first file
+    by, order = {}, []
+    for k, p in enumerate(paths):
+        seen = [x["frag"] for x in rows(p)]
+        if k == 0:
+            order = seen
+        elif sorted(seen) != sorted(order):
+            sys.exit(f"ошибка: в {p} другой набор фрагментов")
+        for x in rows(p):
+            f = by.setdefault(x["frag"], {"frag": x["frag"], "s": [], "why": {}})
+            f["s"] += [s for s in dict.fromkeys(x["s"]) if s not in f["s"]]
+            f["why"].update(x["why"])
+    write(out, [json.dumps(by[n], ensure_ascii=False) for n in order])
+
+
+def concat(out, *paths):  # step 5ж: three aspect maps -> one map for B2; catalogs -> one names file for render
+    res = [x.rstrip("\n") for p in paths for x in open(p, encoding="utf-8") if x.strip()]
+    ids = [json.loads(x).get("id") for x in res]
+    dup = sorted({i for i in ids if i is not None and ids.count(i) > 1})
+    if dup:
+        sys.exit(f"ошибка: id повторяется: {', '.join(dup[:10])}")
+    write(out, res)
+    print(f"строк: {len(res)} из {len(paths)} файлов")
+
+
 def render(inp, *rest):
     *trip, top_p, sit, out = rest
     if not trip or len(trip) % 3:
@@ -158,6 +199,12 @@ if __name__ == "__main__":
         sys.exit(cmds[a[0]][0](*a[1:]))
     if a[:1] == ["round2"] and len(a) == 7 and a[4] == "--min-b" and a[5].isdigit():
         sys.exit(round2(a[1], a[2], a[3], int(a[5]), a[6]))
+    if a[:1] == ["prefix"] and len(a) == 4:
+        sys.exit(prefix(a[2], a[1], a[3]))
+    if a[:1] == ["union"] and len(a) >= 3:
+        sys.exit(union(a[1], *a[2:]))
+    if a[:1] == ["concat"] and len(a) >= 3:
+        sys.exit(concat(a[1], *a[2:]))
     if a[:1] == ["render"] and len(a) >= 8 and (len(a) - 5) % 3 == 0:
         sys.exit(render(*a[1:]))
     sys.exit(__doc__)

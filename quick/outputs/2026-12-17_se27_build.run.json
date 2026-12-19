@@ -1,0 +1,891 @@
+{
+ "se": "se27",
+ "input": "top_v2",
+ "stages": {
+  "act_L0": {
+   "dir": "/tmp/claude-1000/s/390031743366/scratchpad/v3/se27_build/act_L0",
+   "agent": "aca-runner",
+   "sha12": {
+    "prompt.md": "0d415575541d",
+    "data.jsonl": "19647087ceba"
+   },
+   "log": "agent-a4590277b9e590c41",
+   "log_path": "/home/noone/.claude/projects/-home-noone-work-vibe/8e67fafe-ea88-4ff5-b0c2-4957f1acc11b/subagents/agent-a4590277b9e590c41.jsonl",
+   "log_description": "se27 act_L0",
+   "agent_type": "aca-runner",
+   "model_requested": "opus",
+   "model": "claude-opus-5-5",
+   "meta_model": "opus",
+   "claude_code": "2.1.351",
+   "time": "2026-12-17T04:18:11.424Z … 2026-12-17T04:23:10.305Z",
+   "sha12_after": {
+    "add.py": "a549627ab23c",
+    "b1.txt": "1f4f5212651c",
+    "b2.txt": "c0837f7f7192",
+    "b3.txt": "c8a8a5e8f668",
+    "b4.txt": "36aae6373b48",
+    "b5.txt": "292bbbac83c4",
+    "b6.txt": "85c142706883",
+    "catalog.jsonl": "2395d53d2f92",
+    "check.py": "233f2fc8a241",
+    "data.jsonl": "19647087ceba",
+    "map.jsonl": "de062b87ac3f",
+    "prompt.md": "0d415575541d"
+   },
+   "inputs_unchanged": true,
+   "audit": {
+    "command": "python3 -I se.py audit <лог> <dir>",
+    "exit": 0,
+    "result": [
+     "модель: claude-opus-5-5; вызовов: 9; нарушений: 0"
+    ]
+   },
+   "errors_in_log": [],
+   "guard": [],
+   "agent_report": "self-check OK: 269 записей, 311 ситуаций; читал python-фильтром, в пачке 201–269 text обрезан до 600 знаков; отказов нет",
+   "time_note": "начало — вторая метка лога: первая строка лога субагента несёт метку первого сообщения сессии (замечание проверяльщика №8)"
+  },
+  "act_L0_stats": {
+   "command": "python3 -I situations.py stats /tmp/claude-1000/s/390031743366/scratchpad/v3/se27_build/act_L0/map.jsonl /tmp/claude-1000/s/390031743366/scratchpad/v3/se27_build/act_L0/catalog.jsonl --prev /tmp/claude-1000/s/390031743366/scratchpad/v3/se27_build/act_L0_count.jsonl",
+   "exit": 0,
+   "stdout": [
+    "записей: 269; ситуаций: 311; медиана: 1; максимум: 1; одиночных: 311",
+    "       1:  311 ############################################################",
+    "       2:    0 ",
+    "       3:    0 ",
+    "     4–5:    0 ",
+    "    6–10:    0 ",
+    "   11–20:    0 ",
+    "   21–50:    0 ",
+    "     51+:    0 ",
+    "каталог и привязка сходятся"
+   ],
+   "sha12": {
+    "situations.py": "b05db97216b7",
+    "/tmp/claude-1000/s/390031743366/scratchpad/v3/se27_build/act_L0/map.jsonl": "de062b87ac3f",
+    "/tmp/claude-1000/s/390031743366/scratchpad/v3/se27_build/act_L0/catalog.jsonl": "2395d53d2f92",
+    "/tmp/claude-1000/s/390031743366/scratchpad/v3/se27_build/act_L0_count.jsonl": "0a4f4f06425d"
+   }
+  },
+  "act_L0_shuf": {
+   "command": "python3 -I situations.py shuffle /tmp/claude-1000/s/390031743366/scratchpad/v3/se27_build/act_L0_count.jsonl /tmp/claude-1000/s/390031743366/scratchpad/v3/se27_build/act_L0_shuf.jsonl --seed 1",
+   "exit": 0,
+   "stdout": [],
+   "sha12": {
+    "situations.py": "b05db97216b7",
+    "/tmp/claude-1000/s/390031743366/scratchpad/v3/se27_build/act_L0_count.jsonl": "0a4f4f06425d",
+    "/tmp/claude-1000/s/390031743366/scratchpad/v3/se27_build/act_L0_shuf.jsonl": "849177546d8c"
+   }
+  },
+  "act_L1": {
+   "dir": "/tmp/claude-1000/s/390031743366/scratchpad/v3/se27_build/act_L1",
+   "agent": "aca-runner",
+   "sha12": {
+    "prompt.md": "783fd7df6b7d",
+    "prev.jsonl": "849177546d8c"
+   },
+   "log": "agent-a6cf8fb058aca6cc5",
+   "log_path": "/home/noone/.claude/projects/-home-noone-work-vibe/8e67fafe-ea88-4ff5-b0c2-4957f1acc11b/subagents/agent-a6cf8fb058aca6cc5.jsonl",
+   "log_description": "se27 act_L1",
+   "agent_type": "aca-runner",
+   "model_requested": "opus",
+   "model": "claude-opus-5-5",
+   "meta_model": "opus",
+   "claude_code": "2.1.351",
+   "time": "2026-12-17T04:23:24.261Z … 2026-12-17T04:25:47.088Z",
+   "sha12_after": {
+    "build.py": "1f4a3c6ad468",
+    "catalog.jsonl": "8e11724010fe",
+    "merge.jsonl": "2c01a67cd8ff",
+    "prev.jsonl": "849177546d8c",
+    "prompt.md": "783fd7df6b7d"
+   },
+   "inputs_unchanged": true,
+   "audit": {
+    "command": "python3 -I se.py audit <лог> <dir>",
+    "exit": 0,
+    "result": [
+     "модель: claude-opus-5-5; вызовов: 9; нарушений: 0"
+    ]
+   },
+   "errors_in_log": [],
+   "guard": [],
+   "agent_report": "self-check OK; 311 → 272, 34 склейки; отказов нет",
+   "time_note": "начало — вторая метка лога: первая строка лога субагента несёт метку первого сообщения сессии (замечание проверяльщика №8)"
+  },
+  "act_L1_map": {
+   "command": "python3 -I situations.py compose /tmp/claude-1000/s/390031743366/scratchpad/v3/se27_build/act_L0/map.jsonl /tmp/claude-1000/s/390031743366/scratchpad/v3/se27_build/act_L1/merge.jsonl --out /tmp/claude-1000/s/390031743366/scratchpad/v3/se27_build/act_L1_map.jsonl",
+   "exit": 0,
+   "stdout": [],
+   "sha12": {
+    "situations.py": "b05db97216b7",
+    "/tmp/claude-1000/s/390031743366/scratchpad/v3/se27_build/act_L0/map.jsonl": "de062b87ac3f",
+    "/tmp/claude-1000/s/390031743366/scratchpad/v3/se27_build/act_L1/merge.jsonl": "2c01a67cd8ff",
+    "/tmp/claude-1000/s/390031743366/scratchpad/v3/se27_build/act_L1_map.jsonl": "e91a112a4702"
+   }
+  },
+  "act_L1_stats": {
+   "command": "python3 -I situations.py stats /tmp/claude-1000/s/390031743366/scratchpad/v3/se27_build/act_L1_map.jsonl /tmp/claude-1000/s/390031743366/scratchpad/v3/se27_build/act_L1/catalog.jsonl --prev /tmp/claude-1000/s/390031743366/scratchpad/v3/se27_build/act_L1_count.jsonl",
+   "exit": 0,
+   "stdout": [
+    "записей: 269; ситуаций: 272; медиана: 1.0; максимум: 5; одиночных: 240",
+    "       1:  240 ############################################################",
+    "       2:   29 #############################",
+    "       3:    2 ##",
+    "     4–5:    1 #",
+    "    6–10:    0 ",
+    "   11–20:    0 ",
+    "   21–50:    0 ",
+    "     51+:    0 ",
+    "каталог и привязка сходятся"
+   ],
+   "sha12": {
+    "situations.py": "b05db97216b7",
+    "/tmp/claude-1000/s/390031743366/scratchpad/v3/se27_build/act_L1_map.jsonl": "e91a112a4702",
+    "/tmp/claude-1000/s/390031743366/scratchpad/v3/se27_build/act_L1/catalog.jsonl": "8e11724010fe",
+    "/tmp/claude-1000/s/390031743366/scratchpad/v3/se27_build/act_L1_count.jsonl": "18e9097ebd02"
+   }
+  },
+  "act_L1_shuf": {
+   "command": "python3 -I situations.py shuffle /tmp/claude-1000/s/390031743366/scratchpad/v3/se27_build/act_L1_count.jsonl /tmp/claude-1000/s/390031743366/scratchpad/v3/se27_build/act_L1_shuf.jsonl --seed 1",
+   "exit": 0,
+   "stdout": [],
+   "sha12": {
+    "situations.py": "b05db97216b7",
+    "/tmp/claude-1000/s/390031743366/scratchpad/v3/se27_build/act_L1_count.jsonl": "18e9097ebd02",
+    "/tmp/claude-1000/s/390031743366/scratchpad/v3/se27_build/act_L1_shuf.jsonl": "7b30162759d3"
+   }
+  },
+  "act_L2": {
+   "dir": "/tmp/claude-1000/s/390031743366/scratchpad/v3/se27_build/act_L2",
+   "agent": "aca-runner",
+   "sha12": {
+    "prompt.md": "1dc0952f55b1",
+    "prev.jsonl": "7b30162759d3"
+   },
+   "log": "agent-a7b39a55585fe45d2",
+   "log_path": "/home/noone/.claude/projects/-home-noone-work-vibe/8e67fafe-ea88-4ff5-b0c2-4957f1acc11b/subagents/agent-a7b39a55585fe45d2.jsonl",
+   "log_description": "se27 act_L2",
+   "agent_type": "aca-runner",
+   "model_requested": "opus",
+   "model": "claude-opus-5-5",
+   "meta_model": "opus",
+   "claude_code": "2.1.351",
+   "time": "2026-12-17T04:25:55.612Z … 2026-12-17T04:29:30.431Z",
+   "sha12_after": {
+    "catalog.jsonl": "53d8468fa38b",
+    "groups.py": "d120cd482425",
+    "merge.jsonl": "bf82ac3a9f72",
+    "prev.jsonl": "7b30162759d3",
+    "prompt.md": "1dc0952f55b1",
+    "write.py": "449992ae6874"
+   },
+   "inputs_unchanged": true,
+   "audit": {
+    "command": "python3 -I se.py audit <лог> <dir>",
+    "exit": 1,
+    "result": [
+     "Bash: 'mkdir -p /tmp/claude-1000/s/390031743366/scratchpad/v3/se27_build/act_L2 && cat '",
+     "  cwd вне папки: /home/noone/work/vibe/basnya_aca/quick | …'mkdir -p /tmp/claude-1000/s/390031743366/scratchpad/v3/se27_build/ac'…",
+     "модель: claude-opus-5-5; вызовов: 8; нарушений: 1"
+    ]
+   },
+   "errors_in_log": [],
+   "guard": [
+    "PreToolUse:Bash hook error: [python3 -I /home/noone/work/vibe/basnya_aca/quick/guard.py]: guard: вызов вне песочницы /tmp/claude-1000/s/390031743366/scratchpad/v3/se27_build/act_L2 отклонён (cwd вне папки: /home/noone/work/vibe/basnya_aca/quick)\n"
+   ],
+   "agent_report": "self-check OK; 272 → 72; 1 отказ guard (первый Bash без cd, cwd вне папки), повторён с cd внутри песочницы",
+   "time_note": "начало — вторая метка лога: первая строка лога субагента несёт метку первого сообщения сессии (замечание проверяльщика №8)"
+  },
+  "act_L2_map": {
+   "command": "python3 -I situations.py compose /tmp/claude-1000/s/390031743366/scratchpad/v3/se27_build/act_L1_map.jsonl /tmp/claude-1000/s/390031743366/scratchpad/v3/se27_build/act_L2/merge.jsonl --out /tmp/claude-1000/s/390031743366/scratchpad/v3/se27_build/act_L2_map.jsonl",
+   "exit": 0,
+   "stdout": [],
+   "sha12": {
+    "situations.py": "b05db97216b7",
+    "/tmp/claude-1000/s/390031743366/scratchpad/v3/se27_build/act_L1_map.jsonl": "e91a112a4702",
+    "/tmp/claude-1000/s/390031743366/scratchpad/v3/se27_build/act_L2/merge.jsonl": "bf82ac3a9f72",
+    "/tmp/claude-1000/s/390031743366/scratchpad/v3/se27_build/act_L2_map.jsonl": "1b6d620054c5"
+   }
+  },
+  "act_L2_stats": {
+   "command": "python3 -I situations.py stats /tmp/claude-1000/s/390031743366/scratchpad/v3/se27_build/act_L2_map.jsonl /tmp/claude-1000/s/390031743366/scratchpad/v3/se27_build/act_L2/catalog.jsonl",
+   "exit": 0,
+   "stdout": [
+    "записей: 269; ситуаций: 72; медиана: 4.0; максимум: 10; одиночных: 0",
+    "       1:    0 ",
+    "       2:   15 ###############",
+    "       3:   19 ###################",
+    "     4–5:   20 ####################",
+    "    6–10:   18 ##################",
+    "   11–20:    0 ",
+    "   21–50:    0 ",
+    "     51+:    0 ",
+    "каталог и привязка сходятся"
+   ],
+   "sha12": {
+    "situations.py": "b05db97216b7",
+    "/tmp/claude-1000/s/390031743366/scratchpad/v3/se27_build/act_L2_map.jsonl": "1b6d620054c5",
+    "/tmp/claude-1000/s/390031743366/scratchpad/v3/se27_build/act_L2/catalog.jsonl": "53d8468fa38b"
+   }
+  },
+  "state_L0": {
+   "dir": "/tmp/claude-1000/s/390031743366/scratchpad/v3/se27_build/state_L0",
+   "agent": "aca-runner",
+   "sha12": {
+    "prompt.md": "0d415575541d",
+    "data.jsonl": "19647087ceba"
+   },
+   "log": "agent-a96746e0719292d40",
+   "log_path": "/home/noone/.claude/projects/-home-noone-work-vibe/8e67fafe-ea88-4ff5-b0c2-4957f1acc11b/subagents/agent-a96746e0719292d40.jsonl",
+   "log_description": "se27 state_L0",
+   "agent_type": "aca-runner",
+   "model_requested": "opus",
+   "model": "claude-opus-5-5",
+   "meta_model": "opus",
+   "claude_code": "2.1.351",
+   "time": "2026-12-17T04:29:43.119Z … 2026-12-17T04:34:08.963Z",
+   "sha12_after": {
+    "add.py": "078eebd4fe5a",
+    "b1.py": "8ef58520dbb1",
+    "b2.py": "0a8d4e9c02b0",
+    "b3.py": "a1d70971ffe4",
+    "b4.py": "c3a390b15ad1",
+    "b5.py": "4f13e9757582",
+    "catalog.jsonl": "83e8bd10cd05",
+    "check.py": "b902ced1a804",
+    "data.jsonl": "19647087ceba",
+    "map.jsonl": "8f4388f13dfd",
+    "prompt.md": "0d415575541d"
+   },
+   "inputs_unchanged": true,
+   "audit": {
+    "command": "python3 -I se.py audit <лог> <dir>",
+    "exit": 0,
+    "result": [
+     "модель: claude-opus-5-5; вызовов: 16; нарушений: 0"
+    ]
+   },
+   "errors_in_log": [],
+   "guard": [],
+   "agent_report": "self-check OK: 269 записей, 453 ситуации; агент: состояние местами смешано с отношением; отказов нет",
+   "time_note": "начало — вторая метка лога: первая строка лога субагента несёт метку первого сообщения сессии (замечание проверяльщика №8)"
+  },
+  "state_L0_stats": {
+   "command": "python3 -I situations.py stats /tmp/claude-1000/s/390031743366/scratchpad/v3/se27_build/state_L0/map.jsonl /tmp/claude-1000/s/390031743366/scratchpad/v3/se27_build/state_L0/catalog.jsonl --prev /tmp/claude-1000/s/390031743366/scratchpad/v3/se27_build/state_L0_count.jsonl",
+   "exit": 0,
+   "stdout": [
+    "записей: 269; ситуаций: 453; медиана: 1; максимум: 1; одиночных: 453",
+    "       1:  453 ############################################################",
+    "       2:    0 ",
+    "       3:    0 ",
+    "     4–5:    0 ",
+    "    6–10:    0 ",
+    "   11–20:    0 ",
+    "   21–50:    0 ",
+    "     51+:    0 ",
+    "каталог и привязка сходятся"
+   ],
+   "sha12": {
+    "situations.py": "b05db97216b7",
+    "/tmp/claude-1000/s/390031743366/scratchpad/v3/se27_build/state_L0/map.jsonl": "8f4388f13dfd",
+    "/tmp/claude-1000/s/390031743366/scratchpad/v3/se27_build/state_L0/catalog.jsonl": "83e8bd10cd05",
+    "/tmp/claude-1000/s/390031743366/scratchpad/v3/se27_build/state_L0_count.jsonl": "18dba133223a"
+   }
+  },
+  "state_L0_shuf": {
+   "command": "python3 -I situations.py shuffle /tmp/claude-1000/s/390031743366/scratchpad/v3/se27_build/state_L0_count.jsonl /tmp/claude-1000/s/390031743366/scratchpad/v3/se27_build/state_L0_shuf.jsonl --seed 1",
+   "exit": 0,
+   "stdout": [],
+   "sha12": {
+    "situations.py": "b05db97216b7",
+    "/tmp/claude-1000/s/390031743366/scratchpad/v3/se27_build/state_L0_count.jsonl": "18dba133223a",
+    "/tmp/claude-1000/s/390031743366/scratchpad/v3/se27_build/state_L0_shuf.jsonl": "d586949a1bd8"
+   }
+  },
+  "state_L1": {
+   "dir": "/tmp/claude-1000/s/390031743366/scratchpad/v3/se27_build/state_L1",
+   "agent": "aca-runner",
+   "sha12": {
+    "prompt.md": "783fd7df6b7d",
+    "prev.jsonl": "d586949a1bd8"
+   },
+   "log": "agent-ad9970887d7499541",
+   "log_path": "/home/noone/.claude/projects/-home-noone-work-vibe/8e67fafe-ea88-4ff5-b0c2-4957f1acc11b/subagents/agent-ad9970887d7499541.jsonl",
+   "log_description": "se27 state_L1",
+   "agent_type": "aca-runner",
+   "model_requested": "opus",
+   "model": "claude-opus-5-5",
+   "meta_model": "opus",
+   "claude_code": "2.1.351",
+   "time": "2026-12-17T04:34:17.545Z … 2026-12-17T04:37:44.816Z",
+   "sha12_after": {
+    "catalog.jsonl": "19a4022d26a8",
+    "merge.jsonl": "2f312d3b1c8e",
+    "prev.jsonl": "d586949a1bd8",
+    "prompt.md": "783fd7df6b7d"
+   },
+   "inputs_unchanged": true,
+   "audit": {
+    "command": "python3 -I se.py audit <лог> <dir>",
+    "exit": 0,
+    "result": [
+     "модель: claude-opus-5-5; вызовов: 7; нарушений: 0"
+    ]
+   },
+   "errors_in_log": [],
+   "guard": [],
+   "agent_report": "self-check OK; 453 → 340, 86 склеек; отказов нет",
+   "time_note": "начало — вторая метка лога: первая строка лога субагента несёт метку первого сообщения сессии (замечание проверяльщика №8)"
+  },
+  "state_L1_map": {
+   "command": "python3 -I situations.py compose /tmp/claude-1000/s/390031743366/scratchpad/v3/se27_build/state_L0/map.jsonl /tmp/claude-1000/s/390031743366/scratchpad/v3/se27_build/state_L1/merge.jsonl --out /tmp/claude-1000/s/390031743366/scratchpad/v3/se27_build/state_L1_map.jsonl",
+   "exit": 0,
+   "stdout": [],
+   "sha12": {
+    "situations.py": "b05db97216b7",
+    "/tmp/claude-1000/s/390031743366/scratchpad/v3/se27_build/state_L0/map.jsonl": "8f4388f13dfd",
+    "/tmp/claude-1000/s/390031743366/scratchpad/v3/se27_build/state_L1/merge.jsonl": "2f312d3b1c8e",
+    "/tmp/claude-1000/s/390031743366/scratchpad/v3/se27_build/state_L1_map.jsonl": "f5526384d5d9"
+   }
+  },
+  "state_L1_stats": {
+   "command": "python3 -I situations.py stats /tmp/claude-1000/s/390031743366/scratchpad/v3/se27_build/state_L1_map.jsonl /tmp/claude-1000/s/390031743366/scratchpad/v3/se27_build/state_L1/catalog.jsonl --prev /tmp/claude-1000/s/390031743366/scratchpad/v3/se27_build/state_L1_count.jsonl",
+   "exit": 0,
+   "stdout": [
+    "записей: 269; ситуаций: 340; медиана: 1.0; максимум: 6; одиночных: 268",
+    "       1:  268 ############################################################",
+    "       2:   54 ######################################################",
+    "       3:   17 #################",
+    "     4–5:    0 ",
+    "    6–10:    1 #",
+    "   11–20:    0 ",
+    "   21–50:    0 ",
+    "     51+:    0 ",
+    "каталог и привязка сходятся"
+   ],
+   "sha12": {
+    "situations.py": "b05db97216b7",
+    "/tmp/claude-1000/s/390031743366/scratchpad/v3/se27_build/state_L1_map.jsonl": "f5526384d5d9",
+    "/tmp/claude-1000/s/390031743366/scratchpad/v3/se27_build/state_L1/catalog.jsonl": "19a4022d26a8",
+    "/tmp/claude-1000/s/390031743366/scratchpad/v3/se27_build/state_L1_count.jsonl": "4b1c99b0bfc7"
+   }
+  },
+  "state_L1_shuf": {
+   "command": "python3 -I situations.py shuffle /tmp/claude-1000/s/390031743366/scratchpad/v3/se27_build/state_L1_count.jsonl /tmp/claude-1000/s/390031743366/scratchpad/v3/se27_build/state_L1_shuf.jsonl --seed 1",
+   "exit": 0,
+   "stdout": [],
+   "sha12": {
+    "situations.py": "b05db97216b7",
+    "/tmp/claude-1000/s/390031743366/scratchpad/v3/se27_build/state_L1_count.jsonl": "4b1c99b0bfc7",
+    "/tmp/claude-1000/s/390031743366/scratchpad/v3/se27_build/state_L1_shuf.jsonl": "3a1a4701ca9a"
+   }
+  },
+  "state_L2": {
+   "dir": "/tmp/claude-1000/s/390031743366/scratchpad/v3/se27_build/state_L2",
+   "agent": "aca-runner",
+   "sha12": {
+    "prompt.md": "1dc0952f55b1",
+    "prev.jsonl": "3a1a4701ca9a"
+   },
+   "log": "agent-ac12dc9340ef7cb16",
+   "log_path": "/home/noone/.claude/projects/-home-noone-work-vibe/8e67fafe-ea88-4ff5-b0c2-4957f1acc11b/subagents/agent-ac12dc9340ef7cb16.jsonl",
+   "log_description": "se27 state_L2",
+   "agent_type": "aca-runner",
+   "model_requested": "opus",
+   "model": "claude-opus-5-5",
+   "meta_model": "opus",
+   "claude_code": "2.1.351",
+   "time": "2026-12-17T04:37:52.167Z … 2026-12-17T04:41:14.726Z",
+   "sha12_after": {
+    "build1.py": "00473322c529",
+    "build2.py": "7ce6061d6a40",
+    "catalog.jsonl": "68332ee01b6f",
+    "check.py": "80edd665e91f",
+    "merge.jsonl": "6865b7580cd1",
+    "prev.jsonl": "3a1a4701ca9a",
+    "prompt.md": "1dc0952f55b1"
+   },
+   "inputs_unchanged": true,
+   "audit": {
+    "command": "python3 -I se.py audit <лог> <dir>",
+    "exit": 0,
+    "result": [
+     "модель: claude-opus-5-5; вызовов: 9; нарушений: 0"
+    ]
+   },
+   "errors_in_log": [],
+   "guard": [],
+   "agent_report": "self-check OK со второго раза (3 id не разложены, исправил агент); 340 → 85; отказов нет",
+   "time_note": "начало — вторая метка лога: первая строка лога субагента несёт метку первого сообщения сессии (замечание проверяльщика №8)"
+  },
+  "state_L2_map": {
+   "command": "python3 -I situations.py compose /tmp/claude-1000/s/390031743366/scratchpad/v3/se27_build/state_L1_map.jsonl /tmp/claude-1000/s/390031743366/scratchpad/v3/se27_build/state_L2/merge.jsonl --out /tmp/claude-1000/s/390031743366/scratchpad/v3/se27_build/state_L2_map.jsonl",
+   "exit": 0,
+   "stdout": [],
+   "sha12": {
+    "situations.py": "b05db97216b7",
+    "/tmp/claude-1000/s/390031743366/scratchpad/v3/se27_build/state_L1_map.jsonl": "f5526384d5d9",
+    "/tmp/claude-1000/s/390031743366/scratchpad/v3/se27_build/state_L2/merge.jsonl": "6865b7580cd1",
+    "/tmp/claude-1000/s/390031743366/scratchpad/v3/se27_build/state_L2_map.jsonl": "6efd976ec742"
+   }
+  },
+  "state_L2_stats": {
+   "command": "python3 -I situations.py stats /tmp/claude-1000/s/390031743366/scratchpad/v3/se27_build/state_L2_map.jsonl /tmp/claude-1000/s/390031743366/scratchpad/v3/se27_build/state_L2/catalog.jsonl",
+   "exit": 0,
+   "stdout": [
+    "записей: 269; ситуаций: 85; медиана: 4; максимум: 11; одиночных: 1",
+    "       1:    1 #",
+    "       2:   10 ##########",
+    "       3:   16 ################",
+    "     4–5:   31 ###############################",
+    "    6–10:   24 ########################",
+    "   11–20:    3 ###",
+    "   21–50:    0 ",
+    "     51+:    0 ",
+    "каталог и привязка сходятся"
+   ],
+   "sha12": {
+    "situations.py": "b05db97216b7",
+    "/tmp/claude-1000/s/390031743366/scratchpad/v3/se27_build/state_L2_map.jsonl": "6efd976ec742",
+    "/tmp/claude-1000/s/390031743366/scratchpad/v3/se27_build/state_L2/catalog.jsonl": "68332ee01b6f"
+   }
+  },
+  "att_L0": {
+   "dir": "/tmp/claude-1000/s/390031743366/scratchpad/v3/se27_build/att_L0",
+   "agent": "aca-runner",
+   "sha12": {
+    "prompt.md": "0d415575541d",
+    "data.jsonl": "19647087ceba"
+   },
+   "log": "agent-aa363b0ace50997eb",
+   "log_path": "/home/noone/.claude/projects/-home-noone-work-vibe/8e67fafe-ea88-4ff5-b0c2-4957f1acc11b/subagents/agent-aa363b0ace50997eb.jsonl",
+   "log_description": "se27 att_L0",
+   "agent_type": "aca-runner",
+   "model_requested": "opus",
+   "model": "claude-opus-5-5",
+   "meta_model": "opus",
+   "claude_code": "2.1.351",
+   "time": "2026-12-17T04:41:21.995Z … 2026-12-17T14:51:00.322Z",
+   "sha12_after": {
+    "add.py": "4f9c223ac6fc",
+    "catalog.jsonl": "0b353ea04451",
+    "check.py": "a9b02ab80905",
+    "data.jsonl": "19647087ceba",
+    "map.jsonl": "3c4b1315fb6f",
+    "prompt.md": "0d415575541d"
+   },
+   "inputs_unchanged": true,
+   "audit": {
+    "command": "python3 -I se.py audit <лог> <dir>",
+    "exit": 0,
+    "result": [
+     "модель: claude-opus-5-5; вызовов: 15; нарушений: 0"
+    ]
+   },
+   "errors_in_log": [],
+   "guard": [],
+   "agent_report": "self-check OK: 269 записей, 301 ситуация; мемы по одной короткой ситуации; отказов нет",
+   "time_note": "начало — вторая метка лога: первая строка лога субагента несёт метку первого сообщения сессии (замечание проверяльщика №8)"
+  },
+  "att_L0_stats": {
+   "command": "python3 -I situations.py stats /tmp/claude-1000/s/390031743366/scratchpad/v3/se27_build/att_L0/map.jsonl /tmp/claude-1000/s/390031743366/scratchpad/v3/se27_build/att_L0/catalog.jsonl --prev /tmp/claude-1000/s/390031743366/scratchpad/v3/se27_build/att_L0_count.jsonl",
+   "exit": 0,
+   "stdout": [
+    "записей: 269; ситуаций: 301; медиана: 1; максимум: 1; одиночных: 301",
+    "       1:  301 ############################################################",
+    "       2:    0 ",
+    "       3:    0 ",
+    "     4–5:    0 ",
+    "    6–10:    0 ",
+    "   11–20:    0 ",
+    "   21–50:    0 ",
+    "     51+:    0 ",
+    "каталог и привязка сходятся"
+   ],
+   "sha12": {
+    "situations.py": "b05db97216b7",
+    "/tmp/claude-1000/s/390031743366/scratchpad/v3/se27_build/att_L0/map.jsonl": "3c4b1315fb6f",
+    "/tmp/claude-1000/s/390031743366/scratchpad/v3/se27_build/att_L0/catalog.jsonl": "0b353ea04451",
+    "/tmp/claude-1000/s/390031743366/scratchpad/v3/se27_build/att_L0_count.jsonl": "d74fff843f39"
+   }
+  },
+  "att_L0_shuf": {
+   "command": "python3 -I situations.py shuffle /tmp/claude-1000/s/390031743366/scratchpad/v3/se27_build/att_L0_count.jsonl /tmp/claude-1000/s/390031743366/scratchpad/v3/se27_build/att_L0_shuf.jsonl --seed 1",
+   "exit": 0,
+   "stdout": [],
+   "sha12": {
+    "situations.py": "b05db97216b7",
+    "/tmp/claude-1000/s/390031743366/scratchpad/v3/se27_build/att_L0_count.jsonl": "d74fff843f39",
+    "/tmp/claude-1000/s/390031743366/scratchpad/v3/se27_build/att_L0_shuf.jsonl": "4683375620ec"
+   }
+  },
+  "att_L1": {
+   "dir": "/tmp/claude-1000/s/390031743366/scratchpad/v3/se27_build/att_L1",
+   "agent": "aca-runner",
+   "sha12": {
+    "prompt.md": "783fd7df6b7d",
+    "prev.jsonl": "4683375620ec"
+   },
+   "log": "agent-aadbbb55a86223c36",
+   "log_path": "/home/noone/.claude/projects/-home-noone-work-vibe/8e67fafe-ea88-4ff5-b0c2-4957f1acc11b/subagents/agent-aadbbb55a86223c36.jsonl",
+   "log_description": "se27 att_L1",
+   "agent_type": "aca-runner",
+   "model_requested": "opus",
+   "model": "claude-opus-5-5",
+   "meta_model": "opus",
+   "claude_code": "2.1.351",
+   "time": "2026-12-17T14:51:07.902Z … 2026-12-17T14:53:15.189Z",
+   "sha12_after": {
+    "build.py": "3dd26b5b94e2",
+    "catalog.jsonl": "63aa48319f41",
+    "merge.jsonl": "3459024d7aa1",
+    "prev.jsonl": "4683375620ec",
+    "prompt.md": "783fd7df6b7d"
+   },
+   "inputs_unchanged": true,
+   "audit": {
+    "command": "python3 -I se.py audit <лог> <dir>",
+    "exit": 0,
+    "result": [
+     "модель: claude-opus-5-5; вызовов: 9; нарушений: 0"
+    ]
+   },
+   "errors_in_log": [],
+   "guard": [],
+   "agent_report": "self-check OK; 301 → 248, 49 склеек; отказов нет",
+   "time_note": "начало — вторая метка лога: первая строка лога субагента несёт метку первого сообщения сессии (замечание проверяльщика №8)"
+  },
+  "att_L1_map": {
+   "command": "python3 -I situations.py compose /tmp/claude-1000/s/390031743366/scratchpad/v3/se27_build/att_L0/map.jsonl /tmp/claude-1000/s/390031743366/scratchpad/v3/se27_build/att_L1/merge.jsonl --out /tmp/claude-1000/s/390031743366/scratchpad/v3/se27_build/att_L1_map.jsonl",
+   "exit": 0,
+   "stdout": [],
+   "sha12": {
+    "situations.py": "b05db97216b7",
+    "/tmp/claude-1000/s/390031743366/scratchpad/v3/se27_build/att_L0/map.jsonl": "3c4b1315fb6f",
+    "/tmp/claude-1000/s/390031743366/scratchpad/v3/se27_build/att_L1/merge.jsonl": "3459024d7aa1",
+    "/tmp/claude-1000/s/390031743366/scratchpad/v3/se27_build/att_L1_map.jsonl": "2c55eb8bf70b"
+   }
+  },
+  "att_L1_stats": {
+   "command": "python3 -I situations.py stats /tmp/claude-1000/s/390031743366/scratchpad/v3/se27_build/att_L1_map.jsonl /tmp/claude-1000/s/390031743366/scratchpad/v3/se27_build/att_L1/catalog.jsonl --prev /tmp/claude-1000/s/390031743366/scratchpad/v3/se27_build/att_L1_count.jsonl",
+   "exit": 0,
+   "stdout": [
+    "записей: 269; ситуаций: 248; медиана: 1.0; максимум: 4; одиночных: 199",
+    "       1:  199 ############################################################",
+    "       2:   46 ##############################################",
+    "       3:    2 ##",
+    "     4–5:    1 #",
+    "    6–10:    0 ",
+    "   11–20:    0 ",
+    "   21–50:    0 ",
+    "     51+:    0 ",
+    "каталог и привязка сходятся"
+   ],
+   "sha12": {
+    "situations.py": "b05db97216b7",
+    "/tmp/claude-1000/s/390031743366/scratchpad/v3/se27_build/att_L1_map.jsonl": "2c55eb8bf70b",
+    "/tmp/claude-1000/s/390031743366/scratchpad/v3/se27_build/att_L1/catalog.jsonl": "63aa48319f41",
+    "/tmp/claude-1000/s/390031743366/scratchpad/v3/se27_build/att_L1_count.jsonl": "145bdc3cccc2"
+   }
+  },
+  "att_L1_shuf": {
+   "command": "python3 -I situations.py shuffle /tmp/claude-1000/s/390031743366/scratchpad/v3/se27_build/att_L1_count.jsonl /tmp/claude-1000/s/390031743366/scratchpad/v3/se27_build/att_L1_shuf.jsonl --seed 1",
+   "exit": 0,
+   "stdout": [],
+   "sha12": {
+    "situations.py": "b05db97216b7",
+    "/tmp/claude-1000/s/390031743366/scratchpad/v3/se27_build/att_L1_count.jsonl": "145bdc3cccc2",
+    "/tmp/claude-1000/s/390031743366/scratchpad/v3/se27_build/att_L1_shuf.jsonl": "6f82b27a7079"
+   }
+  },
+  "att_L2": {
+   "dir": "/tmp/claude-1000/s/390031743366/scratchpad/v3/se27_build/att_L2",
+   "agent": "aca-runner",
+   "sha12": {
+    "prompt.md": "1dc0952f55b1",
+    "prev.jsonl": "6f82b27a7079"
+   },
+   "log": "agent-af236166a8de24edc",
+   "log_path": "/home/noone/.claude/projects/-home-noone-work-vibe/8e67fafe-ea88-4ff5-b0c2-4957f1acc11b/subagents/agent-af236166a8de24edc.jsonl",
+   "log_description": "se27 att_L2",
+   "agent_type": "aca-runner",
+   "model_requested": "opus",
+   "model": "claude-opus-5-5",
+   "meta_model": "opus",
+   "claude_code": "2.1.351",
+   "time": "2026-12-17T14:53:22.566Z … 2026-12-17T14:55:46.437Z",
+   "sha12_after": {
+    "build1.py": "1d0486f1fc04",
+    "build2.py": "4bc87e855139",
+    "catalog.jsonl": "c3821cb7ae65",
+    "check.py": "59b1d6e7733d",
+    "merge.jsonl": "9843f009be3f",
+    "prev.jsonl": "6f82b27a7079",
+    "prompt.md": "1dc0952f55b1"
+   },
+   "inputs_unchanged": true,
+   "audit": {
+    "command": "python3 -I se.py audit <лог> <dir>",
+    "exit": 0,
+    "result": [
+     "модель: claude-opus-5-5; вызовов: 7; нарушений: 0"
+    ]
+   },
+   "errors_in_log": [],
+   "guard": [],
+   "agent_report": "self-check OK со второго раза (2 id не разложены, исправил агент); 248 → 72; отказов нет",
+   "time_note": "начало — вторая метка лога: первая строка лога субагента несёт метку первого сообщения сессии (замечание проверяльщика №8)"
+  },
+  "att_L2_map": {
+   "command": "python3 -I situations.py compose /tmp/claude-1000/s/390031743366/scratchpad/v3/se27_build/att_L1_map.jsonl /tmp/claude-1000/s/390031743366/scratchpad/v3/se27_build/att_L2/merge.jsonl --out /tmp/claude-1000/s/390031743366/scratchpad/v3/se27_build/att_L2_map.jsonl",
+   "exit": 0,
+   "stdout": [],
+   "sha12": {
+    "situations.py": "b05db97216b7",
+    "/tmp/claude-1000/s/390031743366/scratchpad/v3/se27_build/att_L1_map.jsonl": "2c55eb8bf70b",
+    "/tmp/claude-1000/s/390031743366/scratchpad/v3/se27_build/att_L2/merge.jsonl": "9843f009be3f",
+    "/tmp/claude-1000/s/390031743366/scratchpad/v3/se27_build/att_L2_map.jsonl": "6402dc86281c"
+   }
+  },
+  "att_L2_stats": {
+   "command": "python3 -I situations.py stats /tmp/claude-1000/s/390031743366/scratchpad/v3/se27_build/att_L2_map.jsonl /tmp/claude-1000/s/390031743366/scratchpad/v3/se27_build/att_L2/catalog.jsonl",
+   "exit": 0,
+   "stdout": [
+    "записей: 269; ситуаций: 72; медиана: 4.0; максимум: 10; одиночных: 0",
+    "       1:    0 ",
+    "       2:   12 ############",
+    "       3:   19 ###################",
+    "     4–5:   26 ##########################",
+    "    6–10:   15 ###############",
+    "   11–20:    0 ",
+    "   21–50:    0 ",
+    "     51+:    0 ",
+    "каталог и привязка сходятся"
+   ],
+   "sha12": {
+    "situations.py": "b05db97216b7",
+    "/tmp/claude-1000/s/390031743366/scratchpad/v3/se27_build/att_L2_map.jsonl": "6402dc86281c",
+    "/tmp/claude-1000/s/390031743366/scratchpad/v3/se27_build/att_L2/catalog.jsonl": "c3821cb7ae65"
+   }
+  }
+ },
+ "transfer": {
+  "/tmp/claude-1000/s/390031743366/scratchpad/v3/se27_build/act_L0/catalog.jsonl": {
+   "to": "aspect_catalogs/act_L0.jsonl",
+   "sha12": "2395d53d2f92"
+  },
+  "/tmp/claude-1000/s/390031743366/scratchpad/v3/se27_build/act_L0/map.jsonl": {
+   "to": "aspect_catalogs/top_v2_act_L0.jsonl",
+   "sha12": "de062b87ac3f"
+  },
+  "/tmp/claude-1000/s/390031743366/scratchpad/v3/se27_build/act_L1/catalog.jsonl": {
+   "to": "aspect_catalogs/act_L1.jsonl",
+   "sha12": "8e11724010fe"
+  },
+  "/tmp/claude-1000/s/390031743366/scratchpad/v3/se27_build/act_L1/merge.jsonl": {
+   "to": "aspect_catalogs/act_L1_merge.jsonl",
+   "sha12": "2c01a67cd8ff"
+  },
+  "/tmp/claude-1000/s/390031743366/scratchpad/v3/se27_build/act_L1_map.jsonl": {
+   "to": "aspect_catalogs/top_v2_act_L1.jsonl",
+   "sha12": "e91a112a4702"
+  },
+  "/tmp/claude-1000/s/390031743366/scratchpad/v3/se27_build/act_L2/catalog.jsonl": {
+   "to": "aspect_catalogs/act_L2.jsonl",
+   "sha12": "53d8468fa38b"
+  },
+  "/tmp/claude-1000/s/390031743366/scratchpad/v3/se27_build/act_L2/merge.jsonl": {
+   "to": "aspect_catalogs/act_L2_merge.jsonl",
+   "sha12": "bf82ac3a9f72"
+  },
+  "/tmp/claude-1000/s/390031743366/scratchpad/v3/se27_build/act_L2_map.jsonl": {
+   "to": "aspect_catalogs/top_v2_act_L2.jsonl",
+   "sha12": "1b6d620054c5"
+  },
+  "/tmp/claude-1000/s/390031743366/scratchpad/v3/se27_build/state_L0/catalog.jsonl": {
+   "to": "aspect_catalogs/state_L0.jsonl",
+   "sha12": "83e8bd10cd05"
+  },
+  "/tmp/claude-1000/s/390031743366/scratchpad/v3/se27_build/state_L0/map.jsonl": {
+   "to": "aspect_catalogs/top_v2_state_L0.jsonl",
+   "sha12": "8f4388f13dfd"
+  },
+  "/tmp/claude-1000/s/390031743366/scratchpad/v3/se27_build/state_L1/catalog.jsonl": {
+   "to": "aspect_catalogs/state_L1.jsonl",
+   "sha12": "19a4022d26a8"
+  },
+  "/tmp/claude-1000/s/390031743366/scratchpad/v3/se27_build/state_L1/merge.jsonl": {
+   "to": "aspect_catalogs/state_L1_merge.jsonl",
+   "sha12": "2f312d3b1c8e"
+  },
+  "/tmp/claude-1000/s/390031743366/scratchpad/v3/se27_build/state_L1_map.jsonl": {
+   "to": "aspect_catalogs/top_v2_state_L1.jsonl",
+   "sha12": "f5526384d5d9"
+  },
+  "/tmp/claude-1000/s/390031743366/scratchpad/v3/se27_build/state_L2/catalog.jsonl": {
+   "to": "aspect_catalogs/state_L2.jsonl",
+   "sha12": "68332ee01b6f"
+  },
+  "/tmp/claude-1000/s/390031743366/scratchpad/v3/se27_build/state_L2/merge.jsonl": {
+   "to": "aspect_catalogs/state_L2_merge.jsonl",
+   "sha12": "6865b7580cd1"
+  },
+  "/tmp/claude-1000/s/390031743366/scratchpad/v3/se27_build/state_L2_map.jsonl": {
+   "to": "aspect_catalogs/top_v2_state_L2.jsonl",
+   "sha12": "6efd976ec742"
+  },
+  "/tmp/claude-1000/s/390031743366/scratchpad/v3/se27_build/att_L0/catalog.jsonl": {
+   "to": "aspect_catalogs/att_L0.jsonl",
+   "sha12": "0b353ea04451"
+  },
+  "/tmp/claude-1000/s/390031743366/scratchpad/v3/se27_build/att_L0/map.jsonl": {
+   "to": "aspect_catalogs/top_v2_att_L0.jsonl",
+   "sha12": "3c4b1315fb6f"
+  },
+  "/tmp/claude-1000/s/390031743366/scratchpad/v3/se27_build/att_L1/catalog.jsonl": {
+   "to": "aspect_catalogs/att_L1.jsonl",
+   "sha12": "63aa48319f41"
+  },
+  "/tmp/claude-1000/s/390031743366/scratchpad/v3/se27_build/att_L1/merge.jsonl": {
+   "to": "aspect_catalogs/att_L1_merge.jsonl",
+   "sha12": "3459024d7aa1"
+  },
+  "/tmp/claude-1000/s/390031743366/scratchpad/v3/se27_build/att_L1_map.jsonl": {
+   "to": "aspect_catalogs/top_v2_att_L1.jsonl",
+   "sha12": "2c55eb8bf70b"
+  },
+  "/tmp/claude-1000/s/390031743366/scratchpad/v3/se27_build/att_L2/catalog.jsonl": {
+   "to": "aspect_catalogs/att_L2.jsonl",
+   "sha12": "c3821cb7ae65"
+  },
+  "/tmp/claude-1000/s/390031743366/scratchpad/v3/se27_build/att_L2/merge.jsonl": {
+   "to": "aspect_catalogs/att_L2_merge.jsonl",
+   "sha12": "9843f009be3f"
+  },
+  "/tmp/claude-1000/s/390031743366/scratchpad/v3/se27_build/att_L2_map.jsonl": {
+   "to": "aspect_catalogs/top_v2_att_L2.jsonl",
+   "sha12": "6402dc86281c"
+  }
+ },
+ "checks": {
+  "act_L0": {
+   "n_1_269": true,
+   "ids_per_record": {
+    "1": 227,
+    "2": 42,
+    "3": 0
+   },
+   "bad_count": 0,
+   "each_id_one_record": true,
+   "situations": 311,
+   "prefix_ok": true,
+   "forbidden_words": 0,
+   "name_le8": true,
+   "sit_per_record": {
+    "1": 227,
+    "2": 42
+   }
+  },
+  "act_L1": {
+   "situations": 272,
+   "prefix_ok": true,
+   "forbidden_words": 0,
+   "name_le8": true,
+   "sit_per_record": {
+    "1": 229,
+    "2": 40
+   }
+  },
+  "act_L2": {
+   "situations": 72,
+   "prefix_ok": true,
+   "forbidden_words": 0,
+   "name_le8": true,
+   "sit_per_record": {
+    "1": 234,
+    "2": 35
+   }
+  },
+  "state_L0": {
+   "n_1_269": true,
+   "ids_per_record": {
+    "1": 87,
+    "2": 180,
+    "3": 2
+   },
+   "bad_count": 0,
+   "each_id_one_record": true,
+   "situations": 453,
+   "prefix_ok": true,
+   "forbidden_words": 0,
+   "name_le8": true,
+   "sit_per_record": {
+    "1": 87,
+    "2": 180,
+    "3": 2
+   }
+  },
+  "state_L1": {
+   "situations": 340,
+   "prefix_ok": true,
+   "forbidden_words": 0,
+   "name_le8": true,
+   "sit_per_record": {
+    "1": 107,
+    "2": 160,
+    "3": 2
+   }
+  },
+  "state_L2": {
+   "situations": 85,
+   "prefix_ok": true,
+   "forbidden_words": 0,
+   "name_le8": true,
+   "sit_per_record": {
+    "1": 128,
+    "2": 140,
+    "3": 1
+   }
+  },
+  "att_L0": {
+   "n_1_269": true,
+   "ids_per_record": {
+    "1": 237,
+    "2": 32,
+    "3": 0
+   },
+   "bad_count": 0,
+   "each_id_one_record": true,
+   "situations": 301,
+   "prefix_ok": true,
+   "forbidden_words": 0,
+   "name_le8": true,
+   "sit_per_record": {
+    "1": 237,
+    "2": 32
+   }
+  },
+  "att_L1": {
+   "situations": 248,
+   "prefix_ok": true,
+   "forbidden_words": 0,
+   "name_le8": true,
+   "sit_per_record": {
+    "1": 237,
+    "2": 32
+   }
+  },
+  "att_L2": {
+   "situations": 72,
+   "prefix_ok": true,
+   "forbidden_words": 0,
+   "name_le8": true,
+   "sit_per_record": {
+    "1": 239,
+    "2": 30
+   }
+  }
+ },
+ "sandbox_root_note": ".sandbox_root вернуть к версии из репо в конце шага"
+}
