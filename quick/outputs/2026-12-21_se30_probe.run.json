@@ -1,0 +1,29 @@
+{
+ "se": "se30",
+ "input": "top_v2",
+ "stages": {
+  "probe": {
+   "command": "python3 -I v4.py l0 top_v2.jsonl /tmp/claude-1000/s/862225276872/scratchpad/v4/se30_build --only 4,11,15,17,26,27,40,44,71,84,110,127,134,151,181,191,197,208,210,241",
+   "exit": 0,
+   "stdout": [
+    "модель claude-opus-5-5, effort high; промпты: v4_a.md d016ef0e98f6, v4_c.md 18757f7b42e3, v4_check.md fd10920b0882, v4_d.md 419c56da7bb9, v4_l0.md ea4d9b3a54dc, v4_l1.md 5952a1beedb5, v4_l2.md ec1dd2f4f009, v4_split.md e850f6c11621",
+    "L0: записей 20 (проба)"
+   ],
+   "sha12": {
+    "v4.py": "9ba137cc3eff",
+    "top_v2.jsonl": "19647087ceba"
+   }
+  },
+  "audit": {
+   "command": "python3 -I v4.py audit /tmp/claude-1000/s/862225276872/scratchpad/v4/se30_build",
+   "exit": 0,
+   "stdout": [
+    "l0: ответов 20, вызовов 20 (повторов 0), сбоев 0, с чтением кэша 19; токены: вход 40, запись кэша 14506, чтение кэша 21888, выход 19010",
+    "у каждого ответа есть лог; модель claude-opus-5-5, вызовов инструментов 0, нарушений 0"
+   ],
+   "sha12": {
+    "v4.py": "9ba137cc3eff"
+   }
+  }
+ }
+}

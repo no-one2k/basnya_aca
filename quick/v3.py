@@ -8,6 +8,7 @@ python3 -I v3.py union <out.jsonl> <a2_1.jsonl> <a2_2.jsonl> …   (step 5ж: on
 python3 -I v3.py concat <out.jsonl> <in_1.jsonl> <in_2.jsonl> …   (step 5ж: lines of all files byte for byte; catalog ids must not repeat)
 python3 -I v3.py render <input.md> <a.jsonl> <c.jsonl> <d.jsonl> [<a2.jsonl> <c2.jsonl> <d2.jsonl> …] <top.jsonl> <situations.jsonl> <out.md>
   render takes one a/c/d triple per round (step 5e); with two or more rounds every record is marked with its round
+round2, prefix and union serve only the setups se22-se29; since se31 the rounds are in v4.py
 """
 import json, os, re, sys
 from collections import defaultdict
