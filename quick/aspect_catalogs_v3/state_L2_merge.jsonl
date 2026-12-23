@@ -1,0 +1,98 @@
+{"id": "state_L2_s001", "from": ["state_L0_s004", "state_L0_s107", "state_L0_s118", "state_L0_s139", "state_L0_s140", "state_L0_s160", "state_L0_s161", "state_L0_s163", "state_L0_s166", "state_L0_s244", "state_L0_s245", "state_L0_s282", "state_L0_s294", "state_L0_s329"]}
+{"id": "state_L2_s002", "from": ["state_L0_s107", "state_L0_s163", "state_L0_s166", "state_L0_s290", "state_L0_s291", "state_L0_s295"]}
+{"id": "state_L2_s003", "from": ["state_L0_s144", "state_L0_s229", "state_L0_s290", "state_L0_s295", "state_L0_s428"]}
+{"id": "state_L2_s004", "from": ["state_L0_s034", "state_L0_s058", "state_L0_s062", "state_L0_s088", "state_L0_s089", "state_L0_s142", "state_L0_s179", "state_L0_s189", "state_L0_s205", "state_L0_s211", "state_L0_s214", "state_L0_s255", "state_L0_s348", "state_L0_s407", "state_L0_s432", "state_L0_s442", "state_L0_s447", "state_L0_s450"]}
+{"id": "state_L2_s005", "from": ["state_L0_s003", "state_L0_s011", "state_L0_s023", "state_L0_s117", "state_L0_s120", "state_L0_s206", "state_L0_s370"]}
+{"id": "state_L2_s006", "from": ["state_L0_s061", "state_L0_s192", "state_L0_s278", "state_L0_s282", "state_L0_s300", "state_L0_s425"]}
+{"id": "state_L2_s007", "from": ["state_L0_s046", "state_L0_s270", "state_L0_s278", "state_L0_s280"]}
+{"id": "state_L2_s008", "from": ["state_L0_s006", "state_L0_s013", "state_L0_s132", "state_L0_s197", "state_L0_s203", "state_L0_s361"]}
+{"id": "state_L2_s009", "from": ["state_L0_s169"]}
+{"id": "state_L2_s010", "from": ["state_L0_s054", "state_L0_s184", "state_L0_s227", "state_L0_s378"]}
+{"id": "state_L2_s011", "from": ["state_L0_s003", "state_L0_s010", "state_L0_s064", "state_L0_s112", "state_L0_s151", "state_L0_s162"]}
+{"id": "state_L2_s012", "from": ["state_L0_s092", "state_L0_s168", "state_L0_s244", "state_L0_s250"]}
+{"id": "state_L2_s013", "from": ["state_L0_s216", "state_L0_s239", "state_L0_s240", "state_L0_s285", "state_L0_s293", "state_L0_s298", "state_L0_s384"]}
+{"id": "state_L2_s014", "from": ["state_L0_s049", "state_L0_s155", "state_L0_s188", "state_L0_s212", "state_L0_s237", "state_L0_s363", "state_L0_s371", "state_L0_s372", "state_L0_s404"]}
+{"id": "state_L2_s015", "from": ["state_L0_s158", "state_L0_s159", "state_L0_s222"]}
+{"id": "state_L2_s016", "from": ["state_L0_s015", "state_L0_s021", "state_L0_s050", "state_L0_s157", "state_L0_s218", "state_L0_s221", "state_L0_s223", "state_L0_s224", "state_L0_s376"]}
+{"id": "state_L2_s017", "from": ["state_L0_s015", "state_L0_s016", "state_L0_s021", "state_L0_s199", "state_L0_s210", "state_L0_s221", "state_L0_s426"]}
+{"id": "state_L2_s018", "from": ["state_L0_s156", "state_L0_s181", "state_L0_s182", "state_L0_s185", "state_L0_s198", "state_L0_s200", "state_L0_s204"]}
+{"id": "state_L2_s019", "from": ["state_L0_s073", "state_L0_s080", "state_L0_s143", "state_L0_s149"]}
+{"id": "state_L2_s020", "from": ["state_L0_s080", "state_L0_s149", "state_L0_s156", "state_L0_s191", "state_L0_s260", "state_L0_s265"]}
+{"id": "state_L2_s021", "from": ["state_L0_s131", "state_L0_s301"]}
+{"id": "state_L2_s022", "from": ["state_L0_s035", "state_L0_s037", "state_L0_s076", "state_L0_s089", "state_L0_s092", "state_L0_s172", "state_L0_s196", "state_L0_s210", "state_L0_s353", "state_L0_s445"]}
+{"id": "state_L2_s023", "from": ["state_L0_s068", "state_L0_s078", "state_L0_s366"]}
+{"id": "state_L2_s024", "from": ["state_L0_s113", "state_L0_s177", "state_L0_s209", "state_L0_s245", "state_L0_s252", "state_L0_s254"]}
+{"id": "state_L2_s025", "from": ["state_L0_s031", "state_L0_s041", "state_L0_s048", "state_L0_s077", "state_L0_s226", "state_L0_s254", "state_L0_s322", "state_L0_s367", "state_L0_s399"]}
+{"id": "state_L2_s026", "from": ["state_L0_s019", "state_L0_s119", "state_L0_s328", "state_L0_s331"]}
+{"id": "state_L2_s027", "from": ["state_L0_s042", "state_L0_s047", "state_L0_s095", "state_L0_s178", "state_L0_s224", "state_L0_s262", "state_L0_s264", "state_L0_s286", "state_L0_s299", "state_L0_s335", "state_L0_s362", "state_L0_s370"]}
+{"id": "state_L2_s028", "from": ["state_L0_s063", "state_L0_s085", "state_L0_s300", "state_L0_s304", "state_L0_s313"]}
+{"id": "state_L2_s029", "from": ["state_L0_s013", "state_L0_s131", "state_L0_s133", "state_L0_s178", "state_L0_s301"]}
+{"id": "state_L2_s030", "from": ["state_L0_s305", "state_L0_s344", "state_L0_s377", "state_L0_s383", "state_L0_s414"]}
+{"id": "state_L2_s031", "from": ["state_L0_s023", "state_L0_s044", "state_L0_s102", "state_L0_s133", "state_L0_s146", "state_L0_s334", "state_L0_s338"]}
+{"id": "state_L2_s032", "from": ["state_L0_s320", "state_L0_s334", "state_L0_s335", "state_L0_s337"]}
+{"id": "state_L2_s033", "from": ["state_L0_s075", "state_L0_s275", "state_L0_s277", "state_L0_s318"]}
+{"id": "state_L2_s034", "from": ["state_L0_s202", "state_L0_s303", "state_L0_s306", "state_L0_s324", "state_L0_s345", "state_L0_s364"]}
+{"id": "state_L2_s035", "from": ["state_L0_s093", "state_L0_s137", "state_L0_s205", "state_L0_s243", "state_L0_s340", "state_L0_s413", "state_L0_s427", "state_L0_s430", "state_L0_s447"]}
+{"id": "state_L2_s036", "from": ["state_L0_s268", "state_L0_s347", "state_L0_s396", "state_L0_s397", "state_L0_s401", "state_L0_s450"]}
+{"id": "state_L2_s037", "from": ["state_L0_s115", "state_L0_s159", "state_L0_s207", "state_L0_s233", "state_L0_s234", "state_L0_s235", "state_L0_s409", "state_L0_s422", "state_L0_s433", "state_L0_s455"]}
+{"id": "state_L2_s038", "from": ["state_L0_s002", "state_L0_s234", "state_L0_s438"]}
+{"id": "state_L2_s039", "from": ["state_L0_s125", "state_L0_s267", "state_L0_s269", "state_L0_s271", "state_L0_s272"]}
+{"id": "state_L2_s040", "from": ["state_L0_s090", "state_L0_s134", "state_L0_s404"]}
+{"id": "state_L2_s041", "from": ["state_L0_s029", "state_L0_s065", "state_L0_s105", "state_L0_s127", "state_L0_s128", "state_L0_s214", "state_L0_s287", "state_L0_s312", "state_L0_s371", "state_L0_s388"]}
+{"id": "state_L2_s042", "from": ["state_L0_s020", "state_L0_s027", "state_L0_s343", "state_L0_s365", "state_L0_s369"]}
+{"id": "state_L2_s043", "from": ["state_L0_s055", "state_L0_s056", "state_L0_s148", "state_L0_s390", "state_L0_s439"]}
+{"id": "state_L2_s044", "from": ["state_L0_s066", "state_L0_s074", "state_L0_s139", "state_L0_s152", "state_L0_s153", "state_L0_s164", "state_L0_s170", "state_L0_s298", "state_L0_s354", "state_L0_s400", "state_L0_s453"]}
+{"id": "state_L2_s045", "from": ["state_L0_s176", "state_L0_s281", "state_L0_s341", "state_L0_s410"]}
+{"id": "state_L2_s046", "from": ["state_L0_s087", "state_L0_s137", "state_L0_s206", "state_L0_s308", "state_L0_s321", "state_L0_s360", "state_L0_s386", "state_L0_s387"]}
+{"id": "state_L2_s047", "from": ["state_L0_s170", "state_L0_s359", "state_L0_s360"]}
+{"id": "state_L2_s048", "from": ["state_L0_s011", "state_L0_s165", "state_L0_s235", "state_L0_s339", "state_L0_s429"]}
+{"id": "state_L2_s049", "from": ["state_L0_s059", "state_L0_s071", "state_L0_s099", "state_L0_s100", "state_L0_s220", "state_L0_s289", "state_L0_s319", "state_L0_s435", "state_L0_s452"]}
+{"id": "state_L2_s050", "from": ["state_L0_s036", "state_L0_s105", "state_L0_s135", "state_L0_s145", "state_L0_s150", "state_L0_s171", "state_L0_s174", "state_L0_s314"]}
+{"id": "state_L2_s051", "from": ["state_L0_s096", "state_L0_s110", "state_L0_s253", "state_L0_s336", "state_L0_s402", "state_L0_s434", "state_L0_s440"]}
+{"id": "state_L2_s052", "from": ["state_L0_s052", "state_L0_s067", "state_L0_s084", "state_L0_s164", "state_L0_s180", "state_L0_s382", "state_L0_s394"]}
+{"id": "state_L2_s053", "from": ["state_L0_s125", "state_L0_s238", "state_L0_s246", "state_L0_s247", "state_L0_s248", "state_L0_s444"]}
+{"id": "state_L2_s054", "from": ["state_L0_s231", "state_L0_s251", "state_L0_s351", "state_L0_s408", "state_L0_s412", "state_L0_s416", "state_L0_s444"]}
+{"id": "state_L2_s055", "from": ["state_L0_s036", "state_L0_s038", "state_L0_s109", "state_L0_s127", "state_L0_s128", "state_L0_s136", "state_L0_s201", "state_L0_s307", "state_L0_s419"]}
+{"id": "state_L2_s056", "from": ["state_L0_s040", "state_L0_s283", "state_L0_s346", "state_L0_s415", "state_L0_s451", "state_L0_s454"]}
+{"id": "state_L2_s057", "from": ["state_L0_s276", "state_L0_s311", "state_L0_s343", "state_L0_s350", "state_L0_s397", "state_L0_s418", "state_L0_s421", "state_L0_s423"]}
+{"id": "state_L2_s058", "from": ["state_L0_s060", "state_L0_s129", "state_L0_s284", "state_L0_s368", "state_L0_s398"]}
+{"id": "state_L2_s059", "from": ["state_L0_s266", "state_L0_s279", "state_L0_s389", "state_L0_s392"]}
+{"id": "state_L2_s060", "from": ["state_L0_s001", "state_L0_s026", "state_L0_s148", "state_L0_s353"]}
+{"id": "state_L2_s061", "from": ["state_L0_s175", "state_L0_s225", "state_L0_s375", "state_L0_s395"]}
+{"id": "state_L2_s062", "from": ["state_L0_s029", "state_L0_s030", "state_L0_s217"]}
+{"id": "state_L2_s063", "from": ["state_L0_s094"]}
+{"id": "state_L2_s064", "from": ["state_L0_s069", "state_L0_s070", "state_L0_s098", "state_L0_s130", "state_L0_s162", "state_L0_s212"]}
+{"id": "state_L2_s065", "from": ["state_L0_s086", "state_L0_s141", "state_L0_s186", "state_L0_s187"]}
+{"id": "state_L2_s066", "from": ["state_L0_s097", "state_L0_s129", "state_L0_s194"]}
+{"id": "state_L2_s067", "from": ["state_L0_s028", "state_L0_s315", "state_L0_s443"]}
+{"id": "state_L2_s068", "from": ["state_L0_s082", "state_L0_s317"]}
+{"id": "state_L2_s069", "from": ["state_L0_s274", "state_L0_s362", "state_L0_s373", "state_L0_s374"]}
+{"id": "state_L2_s070", "from": ["state_L0_s104", "state_L0_s248", "state_L0_s297"]}
+{"id": "state_L2_s071", "from": ["state_L0_s051", "state_L0_s123", "state_L0_s215", "state_L0_s379"]}
+{"id": "state_L2_s072", "from": ["state_L0_s081", "state_L0_s167", "state_L0_s257", "state_L0_s326"]}
+{"id": "state_L2_s073", "from": ["state_L0_s122", "state_L0_s167", "state_L0_s288", "state_L0_s358"]}
+{"id": "state_L2_s074", "from": ["state_L0_s261", "state_L0_s380"]}
+{"id": "state_L2_s075", "from": ["state_L0_s190", "state_L0_s193"]}
+{"id": "state_L2_s076", "from": ["state_L0_s079", "state_L0_s083"]}
+{"id": "state_L2_s077", "from": ["state_L0_s309", "state_L0_s330"]}
+{"id": "state_L2_s078", "from": ["state_L0_s065", "state_L0_s219", "state_L0_s273", "state_L0_s286", "state_L0_s325"]}
+{"id": "state_L2_s079", "from": ["state_L0_s449"]}
+{"id": "state_L2_s080", "from": ["state_L0_s017", "state_L0_s307", "state_L0_s310", "state_L0_s332"]}
+{"id": "state_L2_s081", "from": ["state_L0_s315", "state_L0_s327"]}
+{"id": "state_L2_s082", "from": ["state_L0_s008", "state_L0_s009"]}
+{"id": "state_L2_s083", "from": ["state_L0_s043", "state_L0_s349"]}
+{"id": "state_L2_s084", "from": ["state_L0_s002", "state_L0_s049", "state_L0_s424"]}
+{"id": "state_L2_s085", "from": ["state_L0_s101", "state_L0_s138"]}
+{"id": "state_L2_s086", "from": ["state_L0_s103", "state_L0_s126", "state_L0_s296"]}
+{"id": "state_L2_s087", "from": ["state_L0_s012", "state_L0_s032", "state_L0_s256", "state_L0_s405"]}
+{"id": "state_L2_s088", "from": ["state_L0_s018", "state_L0_s242"]}
+{"id": "state_L2_s089", "from": ["state_L0_s357", "state_L0_s385"]}
+{"id": "state_L2_s090", "from": ["state_L0_s195", "state_L0_s228", "state_L0_s236"]}
+{"id": "state_L2_s091", "from": ["state_L0_s024", "state_L0_s025", "state_L0_s208"]}
+{"id": "state_L2_s092", "from": ["state_L0_s406"]}
+{"id": "state_L2_s093", "from": ["state_L0_s436"]}
+{"id": "state_L2_s094", "from": ["state_L0_s106"]}
+{"id": "state_L2_s095", "from": ["state_L0_s258"]}
+{"id": "state_L2_s096", "from": ["state_L0_s259"]}
+{"id": "state_L2_s097", "from": ["state_L0_s381"]}
+{"id": "state_L2_s098", "from": ["state_L0_s411"]}
