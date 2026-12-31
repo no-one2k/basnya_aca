@@ -205,3 +205,7 @@ cython_debug/
 marimo/_static/
 marimo/_lsp/
 __marimo__/
+
+# review via artifact: page and build scripts; readme, answers and samples stay tracked (vibe: docs/meta/review_via_artifact.md)
+**/review*/**/*.html
+**/review*/**/build*.py
